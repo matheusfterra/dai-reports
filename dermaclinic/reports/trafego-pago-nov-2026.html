@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Tráfego Pago — Novembro 2026 — DermaClinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --primary: #2D52EF;
+  --primary-light: #4F6FF7;
+  --primary-bg: #EEF2FF;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+.container { max-width:1200px; margin:0 auto; padding:24px 16px; }
+h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.75rem; font-weight:700; color:var(--primary); margin-bottom:4px; }
+h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.25rem; font-weight:600; color:var(--text); margin:32px 0 16px; padding-bottom:8px; border-bottom:2px solid var(--primary); }
+h3 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1rem; font-weight:600; margin:16px 0 8px; }
+.subtitle { color:var(--text-secondary); font-size:0.9rem; margin-bottom:24px; }
+.kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:24px; }
+.kpi-card { background:var(--card); border-radius:12px; padding:16px; box-shadow:var(--shadow); border-left:4px solid var(--primary); }
+.kpi-value { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.5rem; font-weight:700; color:var(--primary); }
+.kpi-value.success { color:var(--success); }
+.kpi-value.warning { color:var(--warning); }
+.kpi-value.danger { color:var(--danger); }
+.kpi-label { font-size:0.8rem; color:var(--text-secondary); margin-top:4px; }
+.card { background:var(--card); border-radius:12px; padding:20px; box-shadow:var(--shadow); margin-bottom:16px; }
+.insight-box { background:#FFFBEB; border-left:4px solid var(--warning); padding:12px 16px; border-radius:0 8px 8px 0; margin:12px 0; font-size:0.85rem; }
+.insight-box.critical { background:#FEF2F2; border-left-color:var(--danger); }
+.insight-box.positive { background:#F0FDF4; border-left-color:var(--success); }
+.chart-container { position:relative; height:300px; margin:16px 0; }
+.chart-container.small { height:260px; }
+table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+th { background:var(--primary); color:#fff; padding:8px 10px; text-align:left; font-weight:600; position:sticky; top:0; }
+td { padding:6px 10px; border-bottom:1px solid var(--border); }
+tr:hover { background:var(--primary-bg); }
+.table-wrapper { max-height:600px; overflow-y:auto; border-radius:8px; border:1px solid var(--border); }
+.comp-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin:16px 0; }
+.comp-card { background:var(--card); border-radius:12px; padding:16px; box-shadow:var(--shadow); text-align:center; }
+.comp-card h4 { font-size:0.85rem; color:var(--text-secondary); margin-bottom:8px; }
+.comp-value { font-family:'Plus Jakarta Sans',sans-serif; font-size:2rem; font-weight:700; }
+.comp-sub { font-size:0.8rem; color:var(--text-secondary); margin-top:4px; }
+.methodology { background:#f1f5f9; border-radius:8px; padding:16px; font-size:0.8rem; color:var(--text-secondary); margin-top:16px; }
+.methodology p { margin-bottom:4px; }
+.badge { display:inline-block; padding:2px 8px; border-radius:12px; font-size:0.72rem; font-weight:600; }
+.badge-danger { background:#FEE2E2; color:#b91c1c; }
+.badge-warning { background:#FEF3C7; color:#92400e; }
+.badge-yellow { background:#FFF9C4; color:#7c6f00; }
+.badge-gray { background:#F1F5F9; color:#475569; }
+.badge-success { background:#DCFCE7; color:#166534; }
+.case-card { background:var(--card); border-radius:12px; padding:20px; box-shadow:var(--shadow); margin-bottom:12px; border-top:3px solid var(--danger); }
+.case-card h3 { margin-top:0; color:var(--danger); }
+.chart-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:center; }
+@media (max-width:768px) {
+  .kpi-grid { grid-template-columns:repeat(2, 1fr); }
+  .comp-grid { grid-template-columns:1fr; }
+  .chart-row { grid-template-columns:1fr; }
+  h1 { font-size:1.3rem; }
+  table { font-size:0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+<div class="report-body">
+<div class="container">
+
+<h1>Report Trafego Pago — Novembro 2026</h1>
+<p class="subtitle">DermaClinic — Novembro 2026 | Inbox 56 (Trafego Pago) | Atualizado em 02/12/2026</p>
+
+<!-- SECTION 0: Investimento Trafego Pago -->
+<h2>Investimento em Trafego Pago — Novembro 2026</h2>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:var(--primary)">R$ 2.347,49</div>
+    <div class="kpi-label">Total Investido (3 canais)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:var(--primary)">261</div>
+    <div class="kpi-label">Conversoes Iniciadas (total)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:var(--success)">R$ 8,99</div>
+    <div class="kpi-label">CPA Medio</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:var(--success)">+171%</div>
+    <div class="kpi-label">Investimento vs Outubro</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Desempenho por Canal</h3>
+  <div class="table-wrapper" style="max-height:none;">
+    <table>
+      <thead>
+        <tr><th>Canal</th><th>Investimento</th><th>Conversoes</th><th>CPA</th><th>Destaque</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Meta Ads</strong></td>
+          <td>R$ 849,48</td>
+          <td>166</td>
+          <td style="color:var(--success);font-weight:700;">R$ 5,12</td>
+          <td><span class="badge badge-success">Melhor CPA</span></td>
+        </tr>
+        <tr>
+          <td><strong>Google Ads — DermaClinic</strong></td>
+          <td>R$ 588,81</td>
+          <td>56</td>
+          <td>R$ 10,51</td>
+          <td><span class="badge badge-warning">Taxa conversao LP 13,5%</span></td>
+        </tr>
+        <tr>
+          <td><strong>Google Ads — Dr. Laercio</strong></td>
+          <td>R$ 909,20</td>
+          <td>39</td>
+          <td style="color:var(--danger);font-weight:700;">R$ 23,31</td>
+          <td><span class="badge badge-danger">CPA 4,6x maior que Meta</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr style="background:var(--primary-bg);font-weight:700;">
+          <td>TOTAL</td>
+          <td>R$ 2.347,49</td>
+          <td>261</td>
+          <td>R$ 8,99</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  <div class="insight-box positive" style="margin-top:12px;">
+    <strong>Meta Ads: o melhor mes da operacao.</strong> CPL de R$ 5,12 (era R$ 6,15 em outubro), 166 conversas iniciadas (+26,7% vs out). Volume e eficiencia melhoraram simultaneamente.
+  </div>
+  <div class="insight-box critical" style="margin-top:8px;">
+    <strong>Google Dr. Laercio requer auditoria.</strong> CPA de R$ 23,31 e 4,6x maior que Meta e consome 39% do orcamento total. Verificar se as 39 conversoes resultaram em agendamentos reais na DermaClinic.
+  </div>
+</div>
+
+<!-- SECTION 0b: ROI do Trafego Pago -->
+<h2>ROI do Trafego Pago — Visao LTV</h2>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-value success">R$ 2.980</div>
+    <div class="kpi-label">Receita Direta Novembro (TP)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value success">R$ 14.430</div>
+    <div class="kpi-label">Receita LTV Acumulada (todos)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value success">+351%</div>
+    <div class="kpi-label">ROI Direto vs Investimento Meta</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:var(--primary)">4</div>
+    <div class="kpi-label">Pacientes Convertidos Nov</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="insight-box positive">
+    <strong>Novembro inverteu o padrao de outubro:</strong> pela primeira vez, o trafego pago gerou receita direta no mesmo mes (R$ 2.980). A paciente Odete sozinha gerou R$ 2.180 em procedimentos com a Dra. Eoda — o LTV justifica o investimento do mes inteiro.
+  </div>
+
+  <h3>Rastreamento Paciente a Paciente (Inbox 56)</h3>
+  <div class="table-wrapper" style="max-height:none;">
+    <table>
+      <thead>
+        <tr><th>Paciente</th><th>Contato</th><th>Consulta</th><th>Receita</th><th>Detalhe</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Marlene Steffens</strong></td>
+          <td>Out/26</td>
+          <td>05/11 — Dra. Raquel</td>
+          <td style="text-align:right;font-weight:700;color:var(--success);">R$ 400</td>
+          <td>Consulta realizada (atendido)</td>
+        </tr>
+        <tr>
+          <td><strong>Odete Bini Boni</strong></td>
+          <td>Nov/26</td>
+          <td>23/11 — Dra. Eoda</td>
+          <td style="text-align:right;font-weight:700;color:var(--success);">R$ 2.180</td>
+          <td>2 procedimentos + retorno 02/12</td>
+        </tr>
+        <tr>
+          <td><strong>Vanessa Bruske Machado</strong></td>
+          <td>Nov/26</td>
+          <td>30/11 — Dra. Eoda</td>
+          <td style="text-align:right;font-weight:700;color:var(--success);">R$ 400</td>
+          <td>Conversao cross-inbox (#21486 &#8594; #21749)</td>
+        </tr>
+        <tr>
+          <td><strong>Cristiane</strong></td>
+          <td>Nov/26</td>
+          <td>30/11 — Dra. Eoda</td>
+          <td style="text-align:right;font-weight:700;color:var(--warning);">Pendente</td>
+          <td>Agendamento confirmado, sem match Feegow ainda</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr style="background:var(--primary-bg);font-weight:700;">
+          <td colspan="3">TOTAL RECEITA DIRETA NOVEMBRO</td>
+          <td style="text-align:right;color:var(--success);font-size:1.1rem;">R$ 2.980</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <h3 style="margin-top:16px;">LTV Acumulado — Todos os Pacientes TP</h3>
+  <div class="table-wrapper" style="max-height:none;">
+    <table>
+      <thead>
+        <tr><th>Paciente</th><th>Origem</th><th>LTV Confirmado</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cledir Aparecida</strong></td>
+          <td>Jul/26</td>
+          <td style="text-align:right;font-weight:700;color:var(--success);">R$ 6.450</td>
+          <td><span class="badge badge-success">Recorrente</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ilana Thais</strong></td>
+          <td>Set/26</td>
+          <td style="text-align:right;font-weight:700;color:var(--success);">R$ 5.000</td>
+          <td><span class="badge badge-success">Recorrente</span></td>
+        </tr>
+        <tr>
+          <td><strong>Odete Bini Boni</strong></td>
+          <td>Nov/26</td>
+          <td style="text-align:right;font-weight:700;color:var(--success);">R$ 2.180</td>
+          <td><span class="badge badge-success">Paciente nova</span></td>
+        </tr>
+        <tr>
+          <td><strong>Vanessa Bruske Machado</strong></td>
+          <td>Nov/26</td>
+          <td style="text-align:right;font-weight:700;color:var(--success);">R$ 400</td>
+          <td><span class="badge badge-success">Paciente nova</span></td>
+        </tr>
+        <tr>
+          <td><strong>Marlene Steffens</strong></td>
+          <td>Out/26</td>
+          <td style="text-align:right;font-weight:700;color:var(--success);">R$ 400</td>
+          <td><span class="badge badge-warning">Em funil</span></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr style="background:var(--primary-bg);font-weight:700;">
+          <td colspan="2">TOTAL LTV ACUMULADO</td>
+          <td style="text-align:right;color:var(--success);font-size:1.1rem;">R$ 14.430</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="chart-row" style="margin-top:16px;">
+    <div class="chart-container small">
+      <canvas id="chartROI"></canvas>
+    </div>
+    <div>
+      <div class="insight-box positive">
+        <strong>O funil de aquisicao esta amadurecendo:</strong> Cledir (jul) ja gerou R$ 6.450 em 5 meses. Ilana (set) gerou R$ 5.000 em 3 meses. Odete (nov) ja gerou R$ 2.180 no primeiro mes. O padrao se confirma: avaliativa gratis hoje, procedimentos pagos nos meses seguintes.
+      </div>
+      <div class="insight-box" style="background:#EEF2FF;border-left-color:var(--primary);">
+        <strong>Vanessa foi uma conversao cross-inbox:</strong> o atendimento na inbox TP (#21486) nao respondeu. A janela do WhatsApp fechou e a paciente foi atendida na inbox VIP (#21749) pela Daniela Peixer, onde confirmou agendamento para 30/11 as 18h.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: KPIs de Atendimento -->
+<h2>Analise de Atendimento — Inbox 56</h2>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:var(--primary)">228</div>
+    <div class="kpi-label">Total de Conversas (Novembro)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:var(--text-secondary)">177</div>
+    <div class="kpi-label">Validas (excluindo convenio e outros)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value success">4</div>
+    <div class="kpi-label">Convertidas (2,3%)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value danger">92</div>
+    <div class="kpi-label">Sem resposta humana (52,0%)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value warning">51</div>
+    <div class="kpi-label">Excluidas (34 convenio + 17 outros)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value" style="color:var(--text-secondary)">4,0/10</div>
+    <div class="kpi-label">Quality Score Medio</div>
+  </div>
+</div>
+
+<div class="insight-box" style="background:#EEF2FF;border-left-color:var(--primary);">
+  <strong>Contexto:</strong> O inbox 56 (Trafego Pago) recebeu <strong>228 conversas</strong> em novembro 2026 (+25,3% vs outubro). Das 177 validas, <strong>4 converteram</strong> — taxa de conversao de <strong>2,3%</strong> (melhora vs 1,8% em outubro). O gargalo permanece: 92 leads (52%) ficaram completamente sem resposta humana.
+</div>
+
+<div class="insight-box critical">
+  <strong>Problema critico:</strong> 92 leads ficaram sem NENHUMA resposta humana — apenas o bot interagiu. Somando os 14 com sem_retorno_da_clinica (responderam tarde demais), sao <strong>106 leads perdidos por falha operacional</strong> (60% dos validos). Comparando com outubro: o problema de "sem retorno" diminuiu (102 &#8594; 14), mas o de "sem resposta humana" (novo tracking) revelou a dimensao real do gargalo.
+</div>
+
+<!-- SECTION 2: Classificacao dos Leads -->
+<h2>Classificacao dos Leads</h2>
+
+<div class="comp-grid" style="grid-template-columns:repeat(auto-fit, minmax(160px, 1fr))">
+  <div class="comp-card">
+    <h4>Sem Resposta Humana</h4>
+    <div class="comp-value" style="color:var(--danger)">92</div>
+    <div class="comp-sub">So bot, ninguem assumiu</div>
+  </div>
+  <div class="comp-card">
+    <h4>Paciente Sem Resposta</h4>
+    <div class="comp-value" style="color:var(--text-secondary)">59</div>
+    <div class="comp-sub">Clinica respondeu, paciente nao</div>
+  </div>
+  <div class="comp-card">
+    <h4>Sem Retorno da Clinica</h4>
+    <div class="comp-value" style="color:var(--warning)">14</div>
+    <div class="comp-sub">Resposta fora da janela 24h</div>
+  </div>
+  <div class="comp-card">
+    <h4>Desistencia</h4>
+    <div class="comp-value" style="color:#64748b">5</div>
+    <div class="comp-sub">Paciente desistiu apos contato</div>
+  </div>
+  <div class="comp-card">
+    <h4>Preco + Outros</h4>
+    <div class="comp-value" style="color:#64748b">2</div>
+    <div class="comp-sub">Objecao de valor ou outros</div>
+  </div>
+  <div class="comp-card">
+    <h4>Convertidos</h4>
+    <div class="comp-value" style="color:var(--success)">5</div>
+    <div class="comp-sub">4 pacientes, 5 registros</div>
+  </div>
+</div>
+
+<!-- SECTION 3: Grafico -->
+<h2>Distribuicao por Motivo de Perda</h2>
+
+<div class="card">
+  <div class="chart-row">
+    <div class="chart-container small">
+      <canvas id="chartDistribuicao"></canvas>
+    </div>
+    <div>
+      <div style="margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <div style="width:14px;height:14px;border-radius:50%;background:#ef4444;flex-shrink:0;"></div>
+          <span style="font-size:0.85rem;"><strong>92</strong> Sem resposta humana (52,0%)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <div style="width:14px;height:14px;border-radius:50%;background:#94a3b8;flex-shrink:0;"></div>
+          <span style="font-size:0.85rem;"><strong>59</strong> Paciente sem resposta (33,3%)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <div style="width:14px;height:14px;border-radius:50%;background:#f59e0b;flex-shrink:0;"></div>
+          <span style="font-size:0.85rem;"><strong>14</strong> Sem retorno da clinica (7,9%)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <div style="width:14px;height:14px;border-radius:50%;background:#64748b;flex-shrink:0;"></div>
+          <span style="font-size:0.85rem;"><strong>5</strong> Desistencia (2,8%)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+          <div style="width:14px;height:14px;border-radius:50%;background:#cbd5e1;flex-shrink:0;"></div>
+          <span style="font-size:0.85rem;"><strong>2</strong> Preco + Outros (1,1%)</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:14px;height:14px;border-radius:50%;background:#22c55e;flex-shrink:0;"></div>
+          <span style="font-size:0.85rem;"><strong>5</strong> Convertidos (2,8%)</span>
+        </div>
+      </div>
+      <div class="insight-box critical" style="margin-top:16px;">
+        <strong>52% dos leads perdidos</strong> nao receberam nenhuma resposta humana. O bot sozinho nao converte — a presenca humana e determinante. Dos 85 leads que tiveram atendimento humano, 5 converteram (5,9% de conversao).
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: Casos Criticos -->
+<h2>Casos Criticos — Conversoes Perdidas</h2>
+
+<div class="case-card">
+  <h3>Tina — <a href="https://chat.digital-ai.tech/app/accounts/4/conversations/21869" target="_blank" style="font-size:0.8rem;color:var(--danger);text-decoration:underline;">ver conversa</a></h3>
+  <p>Paciente escreveu em 21/11. A conversa foi atribuida automaticamente a Gabriella pelo bot, mas ninguem respondeu na caixa TP. O primeiro retorno humano veio <strong>2 dias depois</strong>, por outra caixa (VIP #21902), porque a propria paciente voltou a procurar a clinica.</p>
+  <div class="insight-box critical" style="margin-top:12px;">
+    <strong>Falha:</strong> Lead abandonado por 2 dias na inbox TP. Convite para agendar foi generico (sem dia/horario especifico). Paciente nao confirmou. Quality score: 2,9/10.
+  </div>
+</div>
+
+<div class="case-card">
+  <h3>Ale — <a href="https://chat.digital-ai.tech/app/accounts/4/conversations/21823" target="_blank" style="font-size:0.8rem;color:var(--danger);text-decoration:underline;">ver conversa</a></h3>
+  <p>Paciente escreveu em 19/11. A conversa foi resolvida por Alessandra sem resposta. O primeiro retorno humano veio <strong>4 dias depois</strong> (23/11), por outra caixa (VIP #17902), pelo celular da clinica (envio manual fora da plataforma).</p>
+  <div class="insight-box critical" style="margin-top:12px;">
+    <strong>Falha:</strong> 4 dias sem resposta na caixa onde o paciente escreveu. Equipe nao convidou para agendar. Paciente nao confirmou agendamento. Quality score: 2,9/10.
+  </div>
+</div>
+
+<div class="case-card">
+  <h3>Cleci Zampieri Derin — <a href="https://chat.digital-ai.tech/app/accounts/4/conversations/22226" target="_blank" style="font-size:0.8rem;color:var(--danger);text-decoration:underline;">ver conversa</a></h3>
+  <p>Paciente perguntou sobre tratamento com Xefi e valores. A atendente respondeu com informacoes detalhadas sobre o tratamento e preco, mas a resposta veio <strong>fora da janela de 24h do WhatsApp</strong> — a mensagem provavelmente nao foi entregue.</p>
+  <div class="insight-box critical" style="margin-top:12px;">
+    <strong>Falha:</strong> Interesse claro com pergunta de preco (momento ideal para converter). Resposta fora da janela de 24h = mensagem nao entregue. Quality score: 2,9/10.
+  </div>
+</div>
+
+<div class="case-card">
+  <h3>PRI — <a href="https://chat.digital-ai.tech/app/accounts/4/conversations/21850" target="_blank" style="font-size:0.8rem;color:var(--danger);text-decoration:underline;">ver conversa</a></h3>
+  <p>Paciente solicitou agendamento de consulta e informacoes sobre preco de procedimento. A atendente respondeu com detalhes sobre a consulta, mas a resposta veio <strong>fora da janela de 24h do WhatsApp</strong>.</p>
+  <div class="insight-box critical" style="margin-top:12px;">
+    <strong>Falha:</strong> Lead com intencao explicita de agendamento + duvida de preco. Tempo de resposta: ~74h (3 dias). Quality score: 2,9/10.
+  </div>
+</div>
+
+<div class="case-card">
+  <h3>Paciente Emoji — <a href="https://chat.digital-ai.tech/app/accounts/4/conversations/19793" target="_blank" style="font-size:0.8rem;color:var(--danger);text-decoration:underline;">ver conversa</a></h3>
+  <p>Paciente buscava agendar consulta. Apos interacao com o bot, a atendente Daniela ofereceu consulta avaliativa com preco, mas a resposta veio <strong>fora da janela de 24h</strong> (44h depois). Paciente nao respondeu.</p>
+  <div class="insight-box critical" style="margin-top:12px;">
+    <strong>Falha:</strong> Resposta fora da janela de 24h do WhatsApp. Mesmo com boa qualidade de resposta, o lead ja estava "frio" quando recebeu (se recebeu). Quality score: 2,9/10.
+  </div>
+</div>
+
+<!-- SECTION 5: Destaques Positivos -->
+<h2>Destaques</h2>
+
+<div class="card">
+  <div class="insight-box positive">
+    <strong>Odete Bini Boni</strong> (att: 19 mensagens humanas) — Atendimento exemplar: 19 mensagens trocadas com a paciente, esclarecimento completo sobre procedimentos e valores. Resultado: 2 procedimentos (R$ 2.180) + retorno agendado para 02/12. Quality score: 8,0/10.
+    <a href="https://chat.digital-ai.tech/app/accounts/4/conversations/21782" target="_blank" style="color:var(--success);text-decoration:underline;display:block;margin-top:6px;">Ver conversa &#8594;</a>
+  </div>
+
+  <div class="insight-box positive">
+    <strong>Marlene Steffens</strong> (att: Daniela Peixer) — Paciente originada em outubro, confirmou consulta para 05/11 com Dra. Raquel. Atendimento objetivo e eficiente, 5 mensagens humanas. Quality score: 8,0/10.
+    <a href="https://chat.digital-ai.tech/app/accounts/4/conversations/19847" target="_blank" style="color:var(--success);text-decoration:underline;display:block;margin-top:6px;">Ver conversa &#8594;</a>
+  </div>
+
+  <div class="insight-box positive">
+    <strong>Cristiane</strong> — Agendou consulta para 30/11 as 10:30 com Dra. Eoda. Atendimento rapido e direto. Quality score: 8,0/10.
+    <a href="https://chat.digital-ai.tech/app/accounts/4/conversations/21790" target="_blank" style="color:var(--success);text-decoration:underline;display:block;margin-top:6px;">Ver conversa &#8594;</a>
+  </div>
+
+  <div class="insight-box" style="background:#EEF2FF;border-left-color:var(--primary);margin-top:16px;">
+    <strong>Padrao das conversoes:</strong> Todas as 4 conversoes tiveram quality score 8,0/10 e atendimento humano ativo. A diferenca entre converter e perder continua sendo a qualidade e velocidade do toque humano. Quality score medio das conversoes: 8,0/10 vs 4,0/10 geral.
+  </div>
+</div>
+
+<!-- SECTION 6: Resumo Semanal -->
+<h2>Resumo Semanal</h2>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Semana</th>
+        <th>Periodo</th>
+        <th>Total</th>
+        <th>Convertidos</th>
+        <th>Observacao</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Semana 1</strong></td>
+        <td>03-06/nov</td>
+        <td>16</td>
+        <td><span class="badge badge-success">1</span></td>
+        <td>Marlene confirmou consulta 05/11</td>
+      </tr>
+      <tr>
+        <td><strong>Semana 2</strong></td>
+        <td>09-13/nov</td>
+        <td>43</td>
+        <td><span class="badge badge-gray">0</span></td>
+        <td>Volume alto, sem conversao</td>
+      </tr>
+      <tr>
+        <td><strong>Semana 3</strong></td>
+        <td>16-19/nov</td>
+        <td>46</td>
+        <td><span class="badge badge-success">3</span></td>
+        <td>Pico: Vanessa, Odete, Cristiane</td>
+      </tr>
+      <tr>
+        <td><strong>Semana 4</strong></td>
+        <td>23-27/nov</td>
+        <td>31</td>
+        <td><span class="badge badge-success">1</span></td>
+        <td>Odete atendida dia 23/11</td>
+      </tr>
+      <tr>
+        <td><strong>Semana 5</strong></td>
+        <td>30/nov</td>
+        <td>41</td>
+        <td><span class="badge badge-gray">0</span></td>
+        <td>Volume alto (1 dia), sem conversao</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="insight-box" style="margin-top:12px;">
+  <strong>Semana 3 foi o pico</strong> — 46 conversas e 3 conversoes (6,5% de taxa). Possivel efeito Black November antecipado. Semana 5 acumulou 41 conversas em um unico dia (30/nov) — provavel pico de Black Friday, mas sem conversao registrada.
+</div>
+
+<!-- SECTION 7: Desempenho por Atendente -->
+<h2>Desempenho por Atendente</h2>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Atendente</th>
+        <th>Total</th>
+        <th>Convertidos</th>
+        <th>Quality Medio</th>
+        <th>Tempo 1a Resposta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Equipe</strong></td>
+        <td>78</td>
+        <td><span class="badge badge-success">1</span></td>
+        <td style="color:var(--danger);font-weight:600;">2,2</td>
+        <td>N/D (sem resposta humana)</td>
+      </tr>
+      <tr>
+        <td><strong>Daniela Peixer</strong></td>
+        <td>68</td>
+        <td><span class="badge badge-gray">0</span></td>
+        <td>4,2</td>
+        <td>~10h (36.349s)</td>
+      </tr>
+      <tr>
+        <td><strong>Cristiane Aparecida Joaquim</strong></td>
+        <td>21</td>
+        <td><span class="badge badge-gray">0</span></td>
+        <td style="color:var(--success);font-weight:600;">5,2</td>
+        <td>~5,4h (19.605s)</td>
+      </tr>
+      <tr>
+        <td><strong>Alessandra</strong></td>
+        <td>13</td>
+        <td><span class="badge badge-gray">0</span></td>
+        <td>4,9</td>
+        <td>~19,7h (71.046s)</td>
+      </tr>
+      <tr>
+        <td><strong>Gabriella Hille</strong></td>
+        <td>1</td>
+        <td><span class="badge badge-gray">0</span></td>
+        <td style="color:var(--success);font-weight:600;">6,0</td>
+        <td>N/D</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="insight-box critical" style="margin-top:12px;">
+  <strong>"Equipe" concentra 78 leads (43%) com quality score 2,2 e sem tempo de resposta registrado.</strong> Sao conversas onde nenhum atendente assumiu individualmente — ficaram apenas com o bot. Esse e o maior gargalo operacional: quase metade dos leads nao recebe atendimento humano.
+</div>
+
+<div class="insight-box" style="margin-top:8px;">
+  <strong>Cristiane teve o melhor tempo de resposta</strong> (~5,4h) e o maior quality score entre as atendentes regulares (5,2). Alessandra teve o pior tempo (~19,7h). Daniela atendeu o maior volume individual (68 leads) com score razoavel (4,2).
+</div>
+
+<!-- SECTION 8: Comparativo Out vs Nov -->
+<h2>Comparativo Outubro vs Novembro</h2>
+
+<div class="card">
+  <div class="table-wrapper" style="max-height:none;">
+    <table>
+      <thead>
+        <tr><th>KPI</th><th>Outubro</th><th>Novembro</th><th>Delta</th><th>Tendencia</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Total conversas</strong></td>
+          <td>182</td>
+          <td>228</td>
+          <td>+46 (+25,3%)</td>
+          <td><span class="badge badge-success">Positiva</span></td>
+        </tr>
+        <tr>
+          <td><strong>Validas</strong></td>
+          <td>167</td>
+          <td>177</td>
+          <td>+10 (+6,0%)</td>
+          <td><span class="badge badge-success">Positiva</span></td>
+        </tr>
+        <tr>
+          <td><strong>Conversoes</strong></td>
+          <td>3 (1,8%)</td>
+          <td>4 (2,3%)</td>
+          <td>+1 (+0,5 p.p.)</td>
+          <td><span class="badge badge-success">Positiva</span></td>
+        </tr>
+        <tr>
+          <td><strong>Investimento Meta</strong></td>
+          <td>R$ 866,69</td>
+          <td>R$ 849,48</td>
+          <td>-R$ 17,21 (-2,0%)</td>
+          <td><span class="badge badge-gray">Estavel</span></td>
+        </tr>
+        <tr>
+          <td><strong>Investimento Total</strong></td>
+          <td>R$ 866,69</td>
+          <td>R$ 2.347,49</td>
+          <td>+R$ 1.480,80</td>
+          <td><span class="badge badge-warning">+171%</span></td>
+        </tr>
+        <tr>
+          <td><strong>CPL Meta</strong></td>
+          <td>R$ 6,15</td>
+          <td>R$ 5,12</td>
+          <td>-R$ 1,03 (-16,7%)</td>
+          <td><span class="badge badge-success">Positiva</span></td>
+        </tr>
+        <tr>
+          <td><strong>Receita TP direta</strong></td>
+          <td>R$ 0</td>
+          <td>R$ 2.980</td>
+          <td>+R$ 2.980</td>
+          <td><span class="badge badge-success">Positiva</span></td>
+        </tr>
+        <tr>
+          <td><strong>Quality Score medio</strong></td>
+          <td>4,9</td>
+          <td>4,0</td>
+          <td>-0,9</td>
+          <td><span class="badge badge-danger">Negativa</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 9: Analise e Proximos Passos -->
+<h2>Analise e Proximos Passos</h2>
+
+<div class="card">
+  <h3>Diagnostico Principal</h3>
+  <p style="font-size:0.9rem; margin-bottom:12px;">Novembro mostrou <strong>melhora na eficiencia do trafego pago</strong> (CPL caiu, conversoes subiram, receita direta pela primeira vez) mas <strong>piora no atendimento</strong> (quality score caiu de 4,9 para 4,0, 92 leads sem resposta humana). O investimento triplicou com a entrada do Google Ads, gerando 261 conversoes totais, mas a capacidade de atendimento nao acompanhou.</p>
+
+  <div class="insight-box critical">
+    <strong>Gargalo principal:</strong> 92 de 177 leads validos (52%) ficaram sem nenhuma resposta humana. O bot sozinho nao converte — das 92 conversas so-bot, 0 converteram. Das 85 com toque humano, 5 converteram (5,9%). A solucao nao e investir mais em trafego — e garantir que os leads que ja chegam sejam atendidos.
+  </div>
+
+  <div class="insight-box positive">
+    <strong>Dado positivo:</strong> A taxa de conversao subiu de 1,8% (out) para 2,3% (nov). Se TODOS os 177 leads tivessem recebido atendimento humano com a mesma taxa de conversao dos atendidos (5,9%), teriamos <strong>~10 conversoes</strong> em vez de 4. Com o TM de R$ 2.238, isso representaria ~R$ 22.380 de receita potencial.
+  </div>
+
+  <h3>Acoes Recomendadas</h3>
+  <ul style="font-size:0.85rem; padding-left:20px; line-height:2;">
+    <li>Implementar <strong>SLA de resposta de 30 minutos</strong> para inbox 56 — 5 casos criticos perdidos por resposta fora da janela de 24h</li>
+    <li>Configurar <strong>alerta automatico</strong> quando conversa TP ficar sem resposta humana por mais de 30 minutos</li>
+    <li>Revisar fluxo <strong>bot &#8594; atendente</strong>: 92 conversas ficaram presas no bot. Implementar escalacao automatica apos 15 min sem humano</li>
+    <li><strong>Auditar Google Dr. Laercio</strong> (CPA R$ 23,31): verificar se conversoes viram agendamentos. Se nao, realocar R$ 909/mes para Meta</li>
+    <li>Criar <strong>protocolo cross-inbox</strong>: Vanessa foi atendida em outra caixa porque a janela TP fechou. Garantir tracking de atribuicao</li>
+    <li>Escalar Meta Ads para <strong>R$ 1.500-2.000/mes</strong>: CPL de R$ 5,12 permite escalar com margem confortavel</li>
+    <li>Reduzir "Equipe" (78 leads, score 2,2): <strong>distribuir leads nominalmente</strong> entre Daniela, Cristiane e Alessandra</li>
+  </ul>
+</div>
+
+<!-- Metodologia -->
+<div class="methodology">
+  <p><strong>Metodologia</strong></p>
+  <p>Periodo: Novembro 2026 (01 a 30/nov)</p>
+  <p>Fontes: Chatwoot atendimento_analysis (Inbox 56) + API Feegow (consulta direta) + PostgreSQL dermaclinic (ETL) + Meta Ads Manager + Google Ads</p>
+  <p>Total de conversas no inbox: <strong>228</strong> | Validas (excluindo convenio e outros): <strong>177</strong></p>
+  <p>Investimento total novembro: <strong>R$ 2.347,49</strong> (Meta R$ 849,48 + Google DC R$ 588,81 + Google Dr. Laercio R$ 909,20)</p>
+  <p>Analise via IA (LLM) — classificacao automatica com revisao de casos criticos via API Chatwoot</p>
+  <p>ROI calculado como LTV (receita total pos-primeiro contato via trafego pago) — modelo de funil com avaliativa gratis</p>
+  <p>Valores financeiros verificados diretamente no Feegow (feegow_appointments + feegow_financial_records, filtro is_executado = true)</p>
+  <p>Conversao cross-inbox (Vanessa #21486 &#8594; #21749) rastreada e corrigida manualmente no banco</p>
+  <p>Atualizado em: 02/12/2026 por DAI — Digital AI</p>
+</div>
+
+</div><!-- /container -->
+
+</div><!-- /.report-body -->
+</div><!-- /app -->
+
+<script>
+  function initCharts() {
+    // Grafico de distribuicao por motivo de perda
+    var el1 = document.getElementById('chartDistribuicao');
+    if (el1) {
+      new Chart(el1.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Sem resposta humana', 'Paciente sem resposta', 'Sem retorno clinica', 'Desistencia', 'Preco + Outros', 'Convertidos'],
+          datasets: [{
+            data: [92, 59, 14, 5, 2, 5],
+            backgroundColor: ['#ef4444', '#94a3b8', '#f59e0b', '#64748b', '#cbd5e1', '#22c55e'],
+            borderColor: '#ffffff',
+            borderWidth: 3,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '65%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(c) {
+                  var total = c.dataset.data.reduce(function(a, b) { return a + b; }, 0);
+                  var pct = Math.round(c.parsed / total * 100);
+                  return ' ' + c.label + ': ' + c.parsed + ' (' + pct + '%)';
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Grafico ROI LTV por paciente
+    var el2 = document.getElementById('chartROI');
+    if (el2) {
+      new Chart(el2.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ['Cledir', 'Ilana', 'Odete', 'Vanessa', 'Marlene'],
+          datasets: [
+            {
+              label: 'LTV Confirmado',
+              data: [6450, 5000, 2180, 400, 400],
+              backgroundColor: '#22c55e',
+              borderRadius: 4
+            },
+            {
+              label: 'Potencial (Dez+)',
+              data: [0, 0, 1000, 0, 0],
+              backgroundColor: '#f59e0b',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: {
+              stacked: true,
+              ticks: {
+                callback: function(v) { return 'R$ ' + v.toLocaleString('pt-BR'); }
+              }
+            }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(c) {
+                  return ' ' + c.dataset.label + ': R$ ' + c.parsed.y.toLocaleString('pt-BR');
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  // Sem auth gate — renderizar direto
+  document.getElementById('app').style.display = 'block';
+  initCharts();
+</script>
+
+</body>
+</html>
