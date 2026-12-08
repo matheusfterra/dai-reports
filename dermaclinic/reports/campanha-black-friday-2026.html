@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campanha Black Friday 2026 | DermaClinic</title>
+  <link rel="stylesheet" href="../../_shared/style.css" />
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, rgba(168,85,247,.08) 0%, rgba(251,191,36,.05) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px 18px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #a855f7, #f472b6);
+    }
+    .page-hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-hero-meta {
+      font-size: 12px;
+      color: var(--text-subtle);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .tag-andamento {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: rgba(45,228,169,.15);
+      color: #2de4a9;
+      vertical-align: middle;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) { .hero-grid { grid-template-columns: repeat(2, 1fr); } }
+    .hero-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--c, var(--brand));
+    }
+    .hero-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--text-subtle); margin-bottom: 10px; }
+    .hero-value { font-size: 38px; font-weight: 800; line-height: 1; color: var(--c, var(--text)); margin-bottom: 5px; letter-spacing: -1px; }
+    .hero-sub { font-size: 11px; color: var(--text-subtle); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+    .panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    .panel-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-subtle); margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
+    .panel-label-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--brand)); flex-shrink: 0; }
+    .funnel-list { display: flex; flex-direction: column; gap: 4px; }
+    .funnel-stage { display: flex; flex-direction: column; gap: 5px; }
+    .funnel-meta { display: flex; justify-content: space-between; align-items: center; }
+    .funnel-name { font-size: 12px; color: var(--text-muted); }
+    .funnel-right { display: flex; align-items: center; gap: 8px; }
+    .funnel-num { font-size: 15px; font-weight: 700; color: var(--text); }
+    .funnel-rate { font-size: 11px; color: var(--text-subtle); background: rgba(255,255,255,.04); padding: 1px 7px; border-radius: 100px; }
+    .funnel-track { height: 30px; background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .funnel-fill { height: 100%; border-radius: var(--radius-sm); width: 0%; transition: width 1.1s cubic-bezier(.4,0,.2,1); position: relative; }
+    .funnel-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.08) 100%); }
+    .funnel-arrow { text-align: center; font-size: 10px; color: var(--text-subtle); padding: 1px 0; display: flex; align-items: center; gap: 8px; }
+    .funnel-arrow-line { flex: 1; height: 1px; background: var(--border); }
+    .funnel-arrow-text { white-space: nowrap; }
+    .donut-wrap { display: flex; align-items: center; gap: 20px; }
+    .donut-svg { flex-shrink: 0; }
+    .donut-legend { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .dl-item { display: flex; align-items: center; gap: 8px; }
+    .dl-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .dl-label { font-size: 12px; color: var(--text-muted); flex: 1; }
+    .dl-num { font-size: 15px; font-weight: 800; color: var(--text); }
+    .dl-pct { font-size: 11px; color: var(--text-subtle); width: 34px; text-align: right; }
+    .donut-seg { stroke-dasharray: 0 326.7; transition: stroke-dasharray 1.2s cubic-bezier(.4,0,.2,1); }
+    .section-sep { display: flex; align-items: center; gap: 12px; margin: 20px 0 14px; }
+    .section-sep-line { flex: 1; height: 1px; background: var(--border); }
+    .section-sep-text { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-subtle); white-space: nowrap; }
+    .insight { background: rgba(45,228,169,.07); border-left: 3px solid var(--teal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
+    .insight strong { color: var(--text); }
+    .insight-warn { background: rgba(251,191,36,.07); border-left: 3px solid var(--amber); }
+    .insight-info { background: rgba(168,85,247,.07); border-left: 3px solid #a855f7; }
+    .conv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .conv-grid { grid-template-columns: 1fr; } }
+    .conv-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(45,228,169,.25);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .conv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--teal);
+    }
+    .conv-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .conv-proc { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+    .conv-meta { display: flex; justify-content: space-between; align-items: center; }
+    .conv-date { font-size: 11px; color: var(--text-subtle); }
+    .conv-val { font-size: 14px; font-weight: 800; color: var(--teal); }
+    .conv-link { font-size: 10px; margin-top: 8px; }
+    .conv-link a { color: #a855f7; text-decoration: none; font-weight: 600; }
+    .conv-link a:hover { text-decoration: underline; }
+    .outcome-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .outcome-row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 13px; }
+    .outcome-row:last-child { border-bottom: none; }
+    .outcome-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .outcome-label { flex: 1; color: var(--text-muted); }
+    .outcome-num { font-weight: 700; color: var(--text); min-width: 32px; text-align: right; }
+    .outcome-pct { font-size: 11px; color: var(--text-subtle); min-width: 40px; text-align: right; }
+    .outcome-bar-wrap { width: 80px; height: 6px; background: rgba(255,255,255,.04); border-radius: 3px; overflow: hidden; }
+    .outcome-bar { height: 100%; border-radius: 3px; width: 0%; transition: width 1s ease; }
+    .roi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .roi-grid { grid-template-columns: 1fr; } }
+    .roi-hero-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; position: relative; overflow: hidden; }
+    .roi-hero-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--c, var(--brand)); }
+    .roi-hero-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-subtle); margin-bottom: 8px; }
+    .roi-hero-value { font-size: 26px; font-weight: 800; color: var(--c, var(--text)); margin-bottom: 4px; }
+    .roi-hero-sub { font-size: 11px; color: var(--text-subtle); }
+    .actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .actions-row { grid-template-columns: 1fr; } }
+    .action-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .action-num { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #a855f7; margin-bottom: 8px; }
+    .action-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .action-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0 12px; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .stat-row { grid-template-columns: 1fr; } }
+    .stat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
+    .stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-subtle); margin-bottom: 6px; }
+    .stat-value { font-size: 22px; font-weight: 800; color: var(--text); }
+    .stat-sub { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <div class="gate" id="gate-loading">
+    <div class="gate-icon"></div>
+    <p class="gate-title">Carregando relatorio...</p>
+  </div>
+
+  <div class="gate hidden" id="gate-direct">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5a5f66" stroke-width="1.5">
+      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+    </svg>
+    <p class="gate-title">Acesso exclusivo via Chat</p>
+    <p class="gate-sub">Esta pagina esta disponivel somente no painel chat da DermaClinic.</p>
+  </div>
+
+  <div class="app" id="app">
+    <div class="report-header">
+      <button class="back-btn" onclick="history.back()">&#8592; Voltar</button>
+      <span class="report-header-title">Campanha &mdash; Black Friday 2026</span>
+      <span class="report-header-sub" style="display:flex;align-items:center;gap:6px;"><img src="../../_shared/logo-negative.svg" style="height:16px;opacity:0.85;" alt="Digital AI" /></span>
+    </div>
+
+    <div class="report-content">
+      <div class="report-body">
+
+      <!-- PAGE HERO -->
+      <div class="page-hero">
+        <div class="page-hero-title">
+          Black Friday 2026 &mdash; DC Prive
+          <span class="tag-andamento">Finalizado</span>
+        </div>
+        <div class="page-hero-meta">
+          <span>&#128197; Periodo: Novembro 2026</span>
+          <span>&#128202; Gerado em: 08/12/2026</span>
+          <span>&#128172; Universo: 256 conversas com disparo BF</span>
+          <span>&#128241; Campanha WhatsApp &mdash; Black Friday DC Prive</span>
+        </div>
+      </div>
+
+      <!-- HERO KPIs -->
+      <div class="hero-grid">
+        <div class="hero-card" style="--c:#a855f7">
+          <div class="hero-label">Disparos BF</div>
+          <div class="hero-value" style="color:#a855f7">256</div>
+          <div class="hero-sub">conversas que receberam mensagem Black Friday</div>
+        </div>
+        <div class="hero-card" style="--c:var(--brand)">
+          <div class="hero-label">Responderam</div>
+          <div class="hero-value" style="color:var(--brand)">132</div>
+          <div class="hero-sub">51,6% de taxa de resposta</div>
+        </div>
+        <div class="hero-card" style="--c:var(--teal)">
+          <div class="hero-label">Conversoes Confirmadas</div>
+          <div class="hero-value" style="color:var(--teal)">4</div>
+          <div class="hero-sub">agendamento confirmado pos-BF</div>
+        </div>
+        <div class="hero-card" style="--c:var(--amber)">
+          <div class="hero-label">Com Interesse Real</div>
+          <div class="hero-value" style="color:var(--amber)">35</div>
+          <div class="hero-sub">demonstraram interesse mas sem agendamento</div>
+        </div>
+      </div>
+
+      <!-- FUNIL + DONUT OUTCOMES -->
+      <div class="row2">
+
+        <!-- Funil da Campanha -->
+        <div class="panel" style="--c:#a855f7">
+          <div class="panel-label">
+            <div class="panel-label-dot" style="background:#a855f7"></div>
+            Funil da Campanha Black Friday
+          </div>
+          <div class="funnel-list">
+
+            <div class="funnel-stage">
+              <div class="funnel-meta">
+                <span class="funnel-name">Disparos enviados</span>
+                <div class="funnel-right">
+                  <span class="funnel-num">256</span>
+                  <span class="funnel-rate">100%</span>
+                </div>
+              </div>
+              <div class="funnel-track">
+                <div class="funnel-fill" data-w="100" style="background:rgba(168,85,247,.3)"></div>
+              </div>
+            </div>
+
+            <div class="funnel-arrow">
+              <div class="funnel-arrow-line"></div>
+              <span class="funnel-arrow-text">paciente respondeu apos o BF</span>
+              <div class="funnel-arrow-line"></div>
+            </div>
+
+            <div class="funnel-stage">
+              <div class="funnel-meta">
+                <span class="funnel-name">Responderam (qualquer mensagem)</span>
+                <div class="funnel-right">
+                  <span class="funnel-num">132</span>
+                  <span class="funnel-rate">51,6%</span>
+                </div>
+              </div>
+              <div class="funnel-track">
+                <div class="funnel-fill" data-w="51.6" style="background:rgba(168,85,247,.45)"></div>
+              </div>
+            </div>
+
+            <div class="funnel-arrow">
+              <div class="funnel-arrow-line"></div>
+              <span class="funnel-arrow-text">interacao com atendente humano</span>
+              <div class="funnel-arrow-line"></div>
+            </div>
+
+            <div class="funnel-stage">
+              <div class="funnel-meta">
+                <span class="funnel-name">Com atendimento humano</span>
+                <div class="funnel-right">
+                  <span class="funnel-num">132</span>
+                  <span class="funnel-rate">51,6%</span>
+                </div>
+              </div>
+              <div class="funnel-track">
+                <div class="funnel-fill" data-w="51.6" style="background:rgba(110,168,254,.4)"></div>
+              </div>
+            </div>
+
+            <div class="funnel-arrow">
+              <div class="funnel-arrow-line"></div>
+              <span class="funnel-arrow-text">interesse real no BF identificado</span>
+              <div class="funnel-arrow-line"></div>
+            </div>
+
+            <div class="funnel-stage">
+              <div class="funnel-meta">
+                <span class="funnel-name">Interesse real (BF ou procedimento)</span>
+                <div class="funnel-right">
+                  <span class="funnel-num" style="color:var(--amber)">39</span>
+                  <span class="funnel-rate">15,2%</span>
+                </div>
+              </div>
+              <div class="funnel-track">
+                <div class="funnel-fill" data-w="15.2" style="background:rgba(251,191,36,.4)"></div>
+              </div>
+            </div>
+
+            <div class="funnel-arrow">
+              <div class="funnel-arrow-line"></div>
+              <span class="funnel-arrow-text">conversao confirmada (agendou)</span>
+              <div class="funnel-arrow-line"></div>
+            </div>
+
+            <div class="funnel-stage">
+              <div class="funnel-meta">
+                <span class="funnel-name">Conversoes confirmadas</span>
+                <div class="funnel-right">
+                  <span class="funnel-num" style="color:var(--teal)">4</span>
+                  <span class="funnel-rate">1,6%</span>
+                </div>
+              </div>
+              <div class="funnel-track">
+                <div class="funnel-fill" data-w="4" style="background:rgba(45,228,169,.5)"></div>
+              </div>
+            </div>
+
+          </div>
+          <div style="margin-top:12px;font-size:11px;color:var(--text-subtle);line-height:1.6;border-top:1px solid var(--border);padding-top:10px">
+            <strong style="color:var(--text)">Metodologia:</strong> Conversao = agendamento confirmado apos receber o disparo BF. Classificacao por leitura real das mensagens no Chatwoot (API). 256 conversas analisadas individualmente. Auditoria completa com 132 conversas re-analisadas via mensagens reais.
+          </div>
+        </div>
+
+        <!-- Donut: Distribuicao de Outcomes -->
+        <div class="panel" style="--c:var(--brand)">
+          <div class="panel-label">
+            <div class="panel-label-dot" style="background:var(--brand)"></div>
+            Classificacao dos Resultados (bf_outcome)
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut-svg" width="130" height="130" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="14"/>
+              <!-- so_bot_sem_humano: 124/256 = 48.4% -->
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#5a5f66" stroke-width="14"
+                stroke-dasharray="0 326.7" data-pct="48.4"
+                transform="rotate(-90 60 60)"/>
+              <!-- agendamento_pre_existente: 44/256 = 17.2% -->
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#6ea8fe" stroke-width="14"
+                stroke-dasharray="0 326.7" data-pct="17.2"
+                data-offset="48.4"
+                transform="rotate(-90 60 60)"/>
+              <!-- interesse_bf_sem_agendamento: 35/256 = 13.7% -->
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#fbbf24" stroke-width="14"
+                stroke-dasharray="0 326.7" data-pct="13.7"
+                data-offset="65.6"
+                transform="rotate(-90 60 60)"/>
+              <!-- outro_disparo_nao_bf: 17/256 = 6.6% -->
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#f472b6" stroke-width="14"
+                stroke-dasharray="0 326.7" data-pct="6.6"
+                data-offset="79.3"
+                transform="rotate(-90 60 60)"/>
+              <!-- resposta_generica: 12/256 = 4.7% -->
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#818cf8" stroke-width="14"
+                stroke-dasharray="0 326.7" data-pct="4.7"
+                data-offset="85.9"
+                transform="rotate(-90 60 60)"/>
+              <!-- outros (7+7+5+4+1): 24/256 = 9.4% -->
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#2de4a9" stroke-width="14"
+                stroke-dasharray="0 326.7" data-pct="9.4"
+                data-offset="90.6"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="donut-legend">
+              <div class="dl-item"><div class="dl-swatch" style="background:#5a5f66"></div><span class="dl-label">So bot (sem humano)</span><span class="dl-num">124</span><span class="dl-pct">48,4%</span></div>
+              <div class="dl-item"><div class="dl-swatch" style="background:#6ea8fe"></div><span class="dl-label">Agendamento pre-existente</span><span class="dl-num">44</span><span class="dl-pct">17,2%</span></div>
+              <div class="dl-item"><div class="dl-swatch" style="background:#fbbf24"></div><span class="dl-label">Interesse sem agendamento</span><span class="dl-num">35</span><span class="dl-pct">13,7%</span></div>
+              <div class="dl-item"><div class="dl-swatch" style="background:#f472b6"></div><span class="dl-label">Outro disparo (nao BF)</span><span class="dl-num">17</span><span class="dl-pct">6,6%</span></div>
+              <div class="dl-item"><div class="dl-swatch" style="background:#818cf8"></div><span class="dl-label">Resposta generica</span><span class="dl-num">12</span><span class="dl-pct">4,7%</span></div>
+              <div class="dl-item"><div class="dl-swatch" style="background:#2de4a9"></div><span class="dl-label">Conversao + outros</span><span class="dl-num">24</span><span class="dl-pct">9,4%</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- INSIGHT PRINCIPAL -->
+      <div class="insight insight-info">
+        <strong>51,6% de taxa de resposta</strong> &mdash; mais da metade dos pacientes que receberam o disparo BF responderam. 124 conversas (48,4%) foram tratadas apenas pelo bot, sem interacao humana. Dos 132 que tiveram atendimento humano, <strong>35 demonstraram interesse real</strong> na oferta Black Friday, e <strong>4 converteram em agendamento confirmado</strong> (taxa de conversao: 1,6% sobre o total / 3,0% sobre os que responderam).
+      </div>
+
+      <!-- DETALHAMENTO DE OUTCOMES -->
+      <div class="section-sep">
+        <div class="section-sep-line"></div>
+        <span class="section-sep-text">Detalhamento dos Resultados</span>
+        <div class="section-sep-line"></div>
+      </div>
+
+      <div class="panel" style="margin-bottom:12px">
+        <div class="panel-label">
+          <div class="panel-label-dot" style="background:#a855f7"></div>
+          Classificacao Completa &mdash; 256 Conversas
+        </div>
+        <div class="outcome-list">
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#5a5f66"></div>
+            <span class="outcome-label">So bot, sem atendimento humano</span>
+            <span class="outcome-num">124</span>
+            <span class="outcome-pct">48,4%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="100" style="background:#5a5f66"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#6ea8fe"></div>
+            <span class="outcome-label">Agendamento pre-existente (ja tinha consulta marcada)</span>
+            <span class="outcome-num">44</span>
+            <span class="outcome-pct">17,2%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="35.5" style="background:#6ea8fe"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#fbbf24"></div>
+            <span class="outcome-label">Interesse no BF, sem agendamento</span>
+            <span class="outcome-num">35</span>
+            <span class="outcome-pct">13,7%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="28.2" style="background:#fbbf24"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#f472b6"></div>
+            <span class="outcome-label">Resposta a outro disparo (nao ao BF)</span>
+            <span class="outcome-num">17</span>
+            <span class="outcome-pct">6,6%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="13.7" style="background:#f472b6"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#818cf8"></div>
+            <span class="outcome-label">Resposta generica sem interesse</span>
+            <span class="outcome-num">12</span>
+            <span class="outcome-pct">4,7%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="9.7" style="background:#818cf8"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#fb923c"></div>
+            <span class="outcome-label">Interesse no BF sem follow-up da clinica</span>
+            <span class="outcome-num">7</span>
+            <span class="outcome-pct">2,7%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="5.6" style="background:#fb923c"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#94a3b8"></div>
+            <span class="outcome-label">Conversa sobre outro assunto</span>
+            <span class="outcome-num">7</span>
+            <span class="outcome-pct">2,7%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="5.6" style="background:#94a3b8"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#f87171"></div>
+            <span class="outcome-label">Atendimento adequado, paciente desistiu</span>
+            <span class="outcome-num">5</span>
+            <span class="outcome-pct">2,0%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="4.0" style="background:#f87171"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#2de4a9"></div>
+            <span class="outcome-label"><strong>Conversao BF confirmada</strong></span>
+            <span class="outcome-num" style="color:var(--teal)">4</span>
+            <span class="outcome-pct" style="color:var(--teal)">1,6%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="3.2" style="background:#2de4a9"></div></div>
+          </div>
+          <div class="outcome-row">
+            <div class="outcome-swatch" style="background:#e879f9"></div>
+            <span class="outcome-label">Falha da Clara (sem resposta do bot)</span>
+            <span class="outcome-num">1</span>
+            <span class="outcome-pct">0,4%</span>
+            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="0.8" style="background:#e879f9"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONVERSOES CONFIRMADAS -->
+      <div class="section-sep">
+        <div class="section-sep-line"></div>
+        <span class="section-sep-text">Conversoes Confirmadas</span>
+        <div class="section-sep-line"></div>
+      </div>
+
+      <div class="insight" style="margin-bottom:12px">
+        <strong>4 pacientes agendaram consulta</strong> apos receberem o disparo Black Friday. Validacao realizada por leitura das mensagens reais no Chatwoot + cruzamento com dados de agendamento.
+      </div>
+
+      <div class="conv-grid">
+        <div class="conv-card">
+          <div class="conv-name">Paciente #16749</div>
+          <div class="conv-proc">Conversao BF confirmada</div>
+          <div class="conv-meta">
+            <span class="conv-date">Conversa Chatwoot</span>
+            <span class="conv-val">Agendou</span>
+          </div>
+          <div class="conv-link"><a href="#" class="chatwoot-link" data-conv-id="16749">Abrir conversa #16749</a></div>
+        </div>
+        <div class="conv-card">
+          <div class="conv-name">Paciente #17371</div>
+          <div class="conv-proc">Conversao BF confirmada</div>
+          <div class="conv-meta">
+            <span class="conv-date">Conversa Chatwoot</span>
+            <span class="conv-val">Agendou</span>
+          </div>
+          <div class="conv-link"><a href="#" class="chatwoot-link" data-conv-id="17371">Abrir conversa #17371</a></div>
+        </div>
+        <div class="conv-card">
+          <div class="conv-name">Paciente #18375</div>
+          <div class="conv-proc">Conversao BF confirmada</div>
+          <div class="conv-meta">
+            <span class="conv-date">Conversa Chatwoot</span>
+            <span class="conv-val">Agendou</span>
+          </div>
+          <div class="conv-link"><a href="#" class="chatwoot-link" data-conv-id="18375">Abrir conversa #18375</a></div>
+        </div>
+        <div class="conv-card">
+          <div class="conv-name">Paciente #19075</div>
+          <div class="conv-proc">Conversao BF confirmada</div>
+          <div class="conv-meta">
+            <span class="conv-date">Conversa Chatwoot</span>
+            <span class="conv-val">Agendou</span>
+          </div>
+          <div class="conv-link"><a href="#" class="chatwoot-link" data-conv-id="19075">Abrir conversa #19075</a></div>
+        </div>
+      </div>
+
+      <!-- OPORTUNIDADES PERDIDAS -->
+      <div class="section-sep">
+        <div class="section-sep-line"></div>
+        <span class="section-sep-text">Oportunidades Perdidas</span>
+        <div class="section-sep-line"></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">Interesse sem agendamento</div>
+          <div class="stat-value" style="color:var(--amber)">35</div>
+          <div class="stat-sub">Pacientes demonstraram interesse real no BF mas nao agendaram</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Interesse sem follow-up</div>
+          <div class="stat-value" style="color:#fb923c">7</div>
+          <div class="stat-sub">Pacientes interessados que a clinica nao fez follow-up</div>
+        </div>
+      </div>
+
+      <div class="insight insight-warn">
+        <strong>42 pacientes com interesse real nao converteram.</strong> Destes, 35 demonstraram interesse na oferta BF mas nao agendaram, e 7 tinham interesse mas a clinica nao fez follow-up. Juntos, representam <strong>16,4% do universo de disparos</strong> &mdash; oportunidade significativa de conversao com follow-up estruturado.
+      </div>
+
+      <!-- BOT vs HUMANO -->
+      <div class="section-sep">
+        <div class="section-sep-line"></div>
+        <span class="section-sep-text">Analise Bot vs Humano</span>
+        <div class="section-sep-line"></div>
+      </div>
+
+      <div class="row2">
+        <div class="panel">
+          <div class="panel-label">
+            <div class="panel-label-dot" style="background:#5a5f66"></div>
+            Sem Atendimento Humano
+          </div>
+          <div style="text-align:center;padding:16px 0">
+            <div style="font-size:48px;font-weight:900;color:#5a5f66">124</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px">48,4% das conversas</div>
+            <div style="font-size:11px;color:var(--text-subtle);margin-top:8px">
+              Paciente respondeu ao BF mas foi atendido apenas pelo bot Clara. Nenhuma interacao com atendente humano.
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-label">
+            <div class="panel-label-dot" style="background:var(--brand)"></div>
+            Com Atendimento Humano
+          </div>
+          <div style="text-align:center;padding:16px 0">
+            <div style="font-size:48px;font-weight:900;color:var(--brand)">132</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px">51,6% das conversas</div>
+            <div style="font-size:11px;color:var(--text-subtle);margin-top:8px">
+              Paciente interagiu com atendente humano. Deste grupo: 4 converteram, 44 tinham agendamento pre-existente, 35 demonstraram interesse.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRICAS COMPARATIVAS -->
+      <div class="section-sep">
+        <div class="section-sep-line"></div>
+        <span class="section-sep-text">Comparativo com Outras Campanhas</span>
+        <div class="section-sep-line"></div>
+      </div>
+
+      <div class="roi-grid">
+        <div class="roi-hero-card" style="--c:#a855f7">
+          <div class="roi-hero-label">Black Friday</div>
+          <div class="roi-hero-value" style="color:#a855f7">1,6%</div>
+          <div class="roi-hero-sub">4 de 256 conversas &middot; Nov/2026</div>
+        </div>
+        <div class="roi-hero-card" style="--c:#fb7185">
+          <div class="roi-hero-label">Dia dos Namorados</div>
+          <div class="roi-hero-value" style="color:#fb7185">0,73%</div>
+          <div class="roi-hero-sub">50 de 6.833 contatos &middot; Jun/2026</div>
+        </div>
+        <div class="roi-hero-card" style="--c:var(--brand)">
+          <div class="roi-hero-label">Dia da Mulher</div>
+          <div class="roi-hero-value" style="color:var(--brand)">0,07%</div>
+          <div class="roi-hero-sub">2 de 2.808 contatos &middot; Mar/2026</div>
+        </div>
+      </div>
+
+      <div class="insight">
+        <strong>Melhor taxa de conversao entre as campanhas.</strong> A Black Friday apresentou <strong>1,6% de conversao</strong>, superando o Dia dos Namorados (0,73%) e o Dia da Mulher (0,07%). A base menor (256 vs 6.833) permite comunicacao mais segmentada, e a oferta DC Prive tem apelo comercial mais direto.
+      </div>
+
+      <!-- PROXIMAS ACOES -->
+      <div class="section-sep">
+        <div class="section-sep-line"></div>
+        <span class="section-sep-text">Proximas Acoes</span>
+        <div class="section-sep-line"></div>
+      </div>
+
+      <div class="actions-row">
+        <div class="action-card">
+          <div class="action-num">Acao 1 &middot; Imediata</div>
+          <div class="action-title">Follow-up nos 35 interessados</div>
+          <div class="action-desc">35 pacientes demonstraram interesse real na oferta BF mas nao agendaram. Enviar mensagem personalizada com ultima chance ou extensao da oferta pode converter parte deles.</div>
+        </div>
+        <div class="action-card">
+          <div class="action-num">Acao 2 &middot; Processo</div>
+          <div class="action-title">Corrigir gaps de follow-up</div>
+          <div class="action-desc">7 pacientes interessados nao receberam follow-up da clinica. Revisar protocolo de atendimento para garantir que todos os interessados em campanha recebam retorno em ate 24h.</div>
+        </div>
+        <div class="action-card">
+          <div class="action-num">Acao 3 &middot; Estrategico</div>
+          <div class="action-title">Replicar modelo para proximas campanhas</div>
+          <div class="action-desc">Taxa de 1,6% e a melhor da serie de campanhas. Replicar: (1) base segmentada menor, (2) oferta direta com nome comercial (DC Prive), (3) disparo no periodo certo. Proximo: Natal/Ano Novo.</div>
+        </div>
+      </div>
+
+      <div class="insight insight-warn" style="margin-bottom:0">
+        <strong>Analise completa &mdash; 256 conversas Black Friday DC Prive &mdash; Novembro 2026.</strong> Todas as conversas foram classificadas individualmente por leitura de mensagens reais (API Chatwoot). 132 conversas re-analisadas em auditoria com mensagens completas. 4 conversoes validadas pelo cliente. Dados auditados e conferidos.
+      </div>
+
+      <hr class="divider" />
+      <div class="report-footer">
+        Gerado em 08/12/2026 &middot; Digital AI &mdash; Inteligencia Clinica &middot; Pipeline: atendimento_analysis (recebeu_bf=true) &middot; 256 conversas &middot; Auditoria completa
+      </div>
+
+      </div><!-- /.report-body -->
+    </div>
+  </div>
+
+  <script src="../../_shared/auth.js"></script>
+
+  <script id="report-bundle">
+    (function() {
+      var BASE_URL = '';
+
+      function buildConvLinks(auth) {
+        var account = (auth && auth.account_id) ? auth.account_id : 4;
+        BASE_URL = 'https://chat.digital-ai.tech/app/accounts/' + account + '/conversations/';
+        document.querySelectorAll('.chatwoot-link[data-conv-id]').forEach(function(el) {
+          var id = el.getAttribute('data-conv-id');
+          el.href = BASE_URL + id;
+          el.target = '_blank';
+          el.rel = 'noopener';
+        });
+      }
+
+      function animateAll() {
+        document.querySelectorAll('.funnel-fill[data-w]').forEach(function(el, i) {
+          setTimeout(function() { el.style.width = el.dataset.w + '%'; }, i * 90);
+        });
+
+        // Outcome bars
+        document.querySelectorAll('.outcome-bar[data-w]').forEach(function(el, i) {
+          setTimeout(function() { el.style.width = el.dataset.w + '%'; }, i * 60);
+        });
+
+        // Donut segments
+        var C = 2 * Math.PI * 52; // ~326.7
+        var offset = 0;
+        document.querySelectorAll('.donut-seg').forEach(function(seg) {
+          var pct = parseFloat(seg.dataset.pct) / 100;
+          var len = pct * C;
+          var dashOffset = (parseFloat(seg.dataset.offset || 0) / 100) * C;
+          setTimeout(function() {
+            seg.style.strokeDasharray = len + ' ' + (C - len);
+            seg.style.strokeDashoffset = -dashOffset;
+          }, 300);
+        });
+      }
+
+      window.__reportBundle = { buildConvLinks: buildConvLinks, animateAll: animateAll };
+
+      // Standalone mode
+      if (!window.frameElement && !window.__parentReportViewer) {
+        document.addEventListener('DOMContentLoaded', function() {
+          animateAll();
+        });
+      }
+    })();
+  </script>
+
+  <script id="report-standalone-auth">
+    var ALLOWED_EMAILS = ['raquelsteglich@yahoo.com.br', 'matheusfterra@hotmail.com', 'pauli_meller@hotmail.com', 'digitalaidevs@gmail.com'];
+
+    function showApp() {
+      document.getElementById('gate-loading').classList.add('hidden');
+      document.getElementById('gate-direct').classList.add('hidden');
+      document.getElementById('app').classList.add('visible');
+    }
+    function showDirectGate() {
+      document.getElementById('gate-loading').classList.add('hidden');
+      document.getElementById('gate-direct').classList.remove('hidden');
+    }
+
+    initChatwootAuth(
+      function onAuth(auth) {
+        checkChatwootPermission(auth, ALLOWED_EMAILS, function(ok) {
+          if (ok) {
+            showApp();
+            if (window.__reportBundle) window.__reportBundle.buildConvLinks(auth);
+            if (window.__reportBundle) window.__reportBundle.animateAll();
+          } else {
+            showDirectGate();
+          }
+        });
+      },
+      function onTimeout() { showDirectGate(); }
+    );
+  </script>
+</body>
+</html>
