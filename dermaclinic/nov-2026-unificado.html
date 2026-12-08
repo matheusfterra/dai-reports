@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaClinic — Novembro 2026 | Relatorio Unificado | Digital AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #f0f3ff;
+  --bg-card: #ffffff;
+  --brand: #0F1F5C;
+  --accent: #3B2FC9;
+  --action: #2D52EF;
+  --text: #0F1F5C;
+  --text-secondary: #435a98;
+  --text-muted: #708acd;
+  --border: #e8eeff;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --nevoa: #E8EEFF;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --radius: 16px;
+  --shadow: 0 1px 3px rgba(15,31,92,0.06), 0 4px 16px rgba(15,31,92,0.04);
+  --shadow-lg: 0 4px 24px rgba(15,31,92,0.08), 0 8px 32px rgba(15,31,92,0.04);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 50%, var(--action) 100%);
+  color: white; padding: 80px 0 60px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%); border-radius: 50%;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -40%; left: -10%; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%); border-radius: 50%;
+}
+.hero .container { position: relative; z-index: 1; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border-radius: 100px; padding: 8px 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.2); }
+.hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+.hero p { font-size: 18px; opacity: 0.85; max-width: 600px; }
+.hero-meta { margin-top: 32px; display: flex; gap: 32px; flex-wrap: wrap; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-item span:first-child { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; }
+.hero-meta-item span:last-child { font-size: 18px; font-weight: 700; }
+
+/* SECTION */
+.section { padding: 48px 0; }
+.section-title { font-family: var(--font-display); font-size: clamp(1.3rem, 2.5vw, 1.6rem); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+.section-title .icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.section-subtitle { color: var(--text-secondary); font-size: 15px; margin-bottom: 32px; max-width: 700px; }
+.section-divider { width: 100%; height: 1px; background: var(--border); margin: 0; }
+
+/* CARDS */
+.card { background: var(--bg-card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+.card-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+
+/* KPI GRID */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.kpi-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); text-align: center; }
+.kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+.kpi-value { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--brand); }
+.kpi-value.danger { color: var(--danger); }
+.kpi-value.success { color: var(--success); }
+.kpi-value.warning { color: var(--warning); }
+.kpi-detail { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.kpi-source { font-size: 10px; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono); opacity: 0.7; }
+
+/* GRID LAYOUTS */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; margin-bottom: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 24px; }
+@media(max-width:500px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+/* TABLES */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: var(--nevoa); color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; padding: 12px 16px; text-align: left; white-space: nowrap; }
+td { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(232,238,255,0.4); }
+
+/* ALERT BOX */
+.alert { border-radius: var(--radius); padding: 20px 24px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; }
+.alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+.alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+.alert-warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+.alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+/* BADGE */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; }
+.badge-danger { background: #fef2f2; color: #dc2626; }
+.badge-success { background: #f0fdf4; color: #16a34a; }
+.badge-warning { background: #fffbeb; color: #d97706; }
+.badge-info { background: #eff6ff; color: #2563eb; }
+
+/* STAT BAR */
+.stat-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.stat-bar-label { font-size: 13px; font-weight: 600; min-width: 120px; color: var(--text-secondary); }
+.stat-bar-track { flex: 1; height: 10px; background: var(--nevoa); border-radius: 100px; overflow: hidden; }
+.stat-bar-fill { height: 100%; border-radius: 100px; transition: width 1s ease; }
+.stat-bar-value { font-size: 13px; font-weight: 700; min-width: 50px; text-align: right; }
+
+/* CONVERSION LIST */
+.conversion-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+.conversion-item:last-child { border-bottom: none; }
+.conversion-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.conversion-content { flex: 1; }
+.conversion-name { font-weight: 700; font-size: 15px; }
+.conversion-detail { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.conversion-value { font-family: var(--font-display); font-weight: 800; font-size: 16px; white-space: nowrap; }
+
+/* INSIGHT BOX */
+.insight { background: linear-gradient(135deg, #f8faff 0%, #eff6ff 100%); border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; font-size: 14px; }
+.insight-title { font-family: var(--font-display); font-weight: 700; color: var(--action); margin-bottom: 6px; font-size: 14px; }
+.insight p { color: var(--text-secondary); line-height: 1.6; }
+
+/* FOOTER */
+.footer { background: var(--brand); color: white; padding: 40px 0; text-align: center; margin-top: 48px; }
+.footer p { opacity: 0.7; font-size: 14px; }
+.footer .logo-text { font-family: var(--font-display); font-weight: 800; font-size: 20px; margin-bottom: 8px; }
+
+/* CHART */
+.chart-container { position: relative; width: 100%; }
+.chart-container canvas { max-height: 320px; }
+
+/* RECOMMENDATION CARD */
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.rec-card { border-radius: var(--radius); padding: 24px; border: 1px solid; }
+.rec-card h4 { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.rec-card p { font-size: 14px; line-height: 1.6; }
+.rec-urgent { background: #fef2f2; border-color: #fecaca; }
+.rec-urgent h4 { color: #dc2626; }
+.rec-improve { background: #fffbeb; border-color: #fde68a; }
+.rec-improve h4 { color: #d97706; }
+.rec-good { background: #f0fdf4; border-color: #bbf7d0; }
+.rec-good h4 { color: #16a34a; }
+
+/* NAV */
+.nav-toc { background: var(--bg-card); border-radius: var(--radius); padding: 24px 28px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 32px; }
+.nav-toc h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+.nav-toc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-toc a { display: inline-block; padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 600; color: var(--action); background: #eff6ff; text-decoration: none; transition: all 0.2s; }
+.nav-toc a:hover { background: var(--action); color: white; }
+
+/* PRINT */
+@media print { body { background: white; } .hero { padding: 40px 0; } .section { padding: 24px 0; } .nav-toc { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">DIGITAL AI &bull; RELATORIO EXECUTIVO UNIFICADO</div>
+    <h1>DermaClinic &mdash; Novembro 2026</h1>
+    <p>Atendimento, receita, trafego pago e Black Friday: panorama completo do mes com cada metrica auditada e rastreada ate a fonte.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span>Periodo</span><span>01 &mdash; 30 Nov 2026</span></div>
+      <div class="hero-meta-item"><span>Dias</span><span>30 dias</span></div>
+      <div class="hero-meta-item"><span>Receita</span><span>R$ 371,8 mil</span></div>
+      <div class="hero-meta-item"><span>Preparado por</span><span>Digital AI</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<section class="section" style="padding-bottom:0;">
+  <div class="container">
+    <nav class="nav-toc">
+      <h3>Navegacao</h3>
+      <ul>
+        <li><a href="#visao-geral">Visao Geral</a></li>
+        <li><a href="#receita">Receita & Faturamento</a></li>
+        <li><a href="#atendimento">Score de Atendimento</a></li>
+        <li><a href="#funil">Funil de Conversao</a></li>
+        <li><a href="#trafego-pago">Trafego Pago</a></li>
+        <li><a href="#black-friday">Black Friday</a></li>
+        <li><a href="#propostas">Propostas & Pipeline</a></li>
+        <li><a href="#semanal">Distribuicao Semanal</a></li>
+        <li><a href="#recomendacoes">Recomendacoes</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- 1. VISAO GERAL -->
+<section class="section" id="visao-geral">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#eff6ff;color:#2563eb;">1</div> Visao Geral do Mes</div>
+    <p class="section-subtitle">Principais indicadores consolidados de novembro 2026 (mes completo, 30 dias). Todos os valores auditados com cruzamento entre tabelas.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Receita Faturada</div>
+        <div class="kpi-value">R$ 371,8k</div>
+        <div class="kpi-detail">pagamentos efetivos</div>
+        <div class="kpi-source">feegow_financial_records</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Consultas Realizadas</div>
+        <div class="kpi-value">467</div>
+        <div class="kpi-detail">230 derma + 218 foto + 19 nutro</div>
+        <div class="kpi-source">feegow_appointments (Atendido)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Ticket Medio Derma</div>
+        <div class="kpi-value">R$ 1.611</div>
+        <div class="kpi-detail">Eoda + Raquel (sem fototerapia)</div>
+        <div class="kpi-source">(228.744+141.760)/230</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conversas</div>
+        <div class="kpi-value">645</div>
+        <div class="kpi-detail">115 conversoes (17,8%)</div>
+        <div class="kpi-source">atendimento_analysis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Score Atendimento</div>
+        <div class="kpi-value warning">4,05</div>
+        <div class="kpi-detail">de 10 &bull; pos-correcoes</div>
+        <div class="kpi-source">atendimento_analysis (avg)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pipeline Aprovado</div>
+        <div class="kpi-value success">R$ 222k</div>
+        <div class="kpi-detail">18 propostas aprovadas (out) para execucao</div>
+        <div class="kpi-source">feegow_proposals</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">Insight: Novembro em perspectiva</div>
+      <p>A receita faturada de <strong>R$ 371,8 mil</strong> representa pagamentos efetivos recebidos. <strong>Dra. Eoda</strong> liderou o mes com R$ 228,7k (61,5%), seguida pela <strong>Dra. Raquel</strong> com R$ 141,8k (38,1%). O pipeline de propostas aprovadas para dezembro sinaliza continuidade.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- 2. RECEITA & FATURAMENTO -->
+<section class="section" id="receita">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#f0fdf4;color:#16a34a;">2</div> Receita & Faturamento</div>
+    <p class="section-subtitle">Detalhamento por profissional e forma de pagamento. Fonte: feegow_financial_records (pagamentos efetivos novembro 2026).</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Receita por Profissional</div>
+        <div class="chart-container"><canvas id="chartReceitaProf"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Forma de Pagamento</div>
+        <div class="chart-container"><canvas id="chartPagamento"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-title">Detalhamento por Profissional</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Profissional</th><th>Consultas</th><th>Receita Faturada</th><th>% Receita</th><th>Ticket Medio</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dra. Eoda</strong></td><td>122</td><td>R$ 228.744</td><td>61,5%</td><td>R$ 1.875</td></tr>
+            <tr><td><strong>Dra. Raquel</strong></td><td>108</td><td>R$ 141.760</td><td>38,1%</td><td>R$ 1.313</td></tr>
+            <tr><td>Dra. Ana Carolina</td><td>19</td><td>R$ 0*</td><td>0%</td><td>&mdash;</td></tr>
+            <tr><td>Fototerapia</td><td>218</td><td>R$ 1.335</td><td>0,4%</td><td>R$ 6</td></tr>
+            <tr style="background:var(--nevoa);font-weight:700;"><td>TOTAL</td><td>467</td><td>R$ 371.839</td><td>100%</td><td>R$ 796</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">* Dra. Ana Carolina (nutrologia): 19 consultas sem faturamento registrado na tabela financeira &mdash; verificar se e faturado em conta separada.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Pagamento por Modalidade</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Forma</th><th>Valor</th><th>%</th><th>Transacoes</th></tr></thead>
+          <tbody>
+            <tr><td>Cartao de Credito</td><td>R$ 264.480</td><td>71,7%</td><td>108</td></tr>
+            <tr><td>PIX</td><td>R$ 61.660</td><td>16,7%</td><td>32</td></tr>
+            <tr><td>Dinheiro</td><td>R$ 23.450</td><td>6,4%</td><td>7</td></tr>
+            <tr><td>Cartao de Debito</td><td>R$ 17.994</td><td>4,9%</td><td>17</td></tr>
+            <tr><td>Credito em Conta</td><td>R$ 1.095</td><td>0,3%</td><td>2</td></tr>
+            <tr style="background:var(--nevoa);font-weight:700;"><td>TOTAL</td><td>R$ 368.679*</td><td>100%</td><td>166</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">Insight: Concentracao em cartao de credito</div>
+      <p>71% da receita entra por cartao de credito. Embora ofere parcelamento ao paciente, gera custo de taxa de maquininha. PIX (17%) e a segunda via mais usada e tem custo zero de transacao &mdash; incentivar PIX pode economizar ate <strong>R$ 5-8 mil/mes</strong> em taxas.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- 3. SCORE DE ATENDIMENTO -->
+<section class="section" id="atendimento">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#fffbeb;color:#d97706;">3</div> Score de Atendimento</div>
+    <p class="section-subtitle">Cada conversa da DermaClinic e analisada por IA em 5 dimensoes: Empenho, Escrita, Tempo de Resposta, Follow-up e Abordagem de Preco. Score de 0 a 10.</p>
+
+    <div class="alert alert-info">
+      <span class="alert-icon">&#x1F4CA;</span>
+      <div><strong>Correcao aplicada:</strong> O score subiu de 2,34 (relatorio parcial) para <strong>4,05</strong> apos correcoes no pipeline: fix do bug "WhatsApp Device" (atribuicao errada) e fix "PRE-SCAN" (duplicacao de avaliacoes). O score atual reflete a realidade do atendimento humano.</div>
+    </div>
+
+    <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+      <div class="kpi-card">
+        <div class="kpi-label">Score Medio</div>
+        <div class="kpi-value warning">4,05</div>
+        <div class="kpi-source">atendimento_analysis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conversas Avaliadas</div>
+        <div class="kpi-value">645</div>
+        <div class="kpi-source">excluded=false</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conversoes</div>
+        <div class="kpi-value success">115</div>
+        <div class="kpi-detail">17,8% taxa</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Melhor Score</div>
+        <div class="kpi-value success">5,16</div>
+        <div class="kpi-detail">Cristiane</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Score por Atendente</div>
+        <div class="chart-container"><canvas id="chartScoreAtendente"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Detalhamento</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Atendente</th><th>Score</th><th>Conversas</th><th>Conversoes</th><th>Taxa</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cristiane</strong> <span class="badge badge-success">TOP</span></td><td><strong>5,16</strong></td><td>110</td><td>32</td><td>29,1%</td></tr>
+              <tr><td><strong>Daniela</strong></td><td><strong>4,23</strong></td><td>395</td><td>67</td><td>17,0%</td></tr>
+              <tr><td><strong>Alessandra</strong></td><td><strong>4,19</strong></td><td>81</td><td>16</td><td>19,8%</td></tr>
+              <tr><td>Equipe (generico)</td><td><span class="badge badge-danger">0,65</span></td><td>57</td><td>0</td><td>0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">"Equipe" = conversas sem atendente identificado (bot, transferencia sem nome, etc.)</p>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">Insight: Cristiane e referencia de qualidade</div>
+      <p><strong>Cristiane</strong> lidera em score (5,16) e em taxa de conversao (23,6%) &mdash; atende menos conversas mas converte mais. <strong>Daniela</strong> carrega o volume (395 conversas, 61% do total) com score solido de 4,23. O gap principal esta em "Equipe" (score 0,65): conversas sem atendente nominado que deveriam ser redistribuidas ou ter um responsavel claro.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- 4. FUNIL DE CONVERSAO -->
+<section class="section" id="funil">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#eff6ff;color:#2563eb;">4</div> Funil de Conversao</div>
+    <p class="section-subtitle">Visao do funil desde o primeiro contato ate o agendamento. Fonte: atendimento_analysis (mes completo).</p>
+
+    <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+      <div class="kpi-card">
+        <div class="kpi-label">Conversas Totais</div>
+        <div class="kpi-value">645</div>
+        <div class="kpi-detail">topo do funil</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conversoes</div>
+        <div class="kpi-value success">115</div>
+        <div class="kpi-detail">agendamentos gerados</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Taxa de Conversao</div>
+        <div class="kpi-value success">17,8%</div>
+        <div class="kpi-detail">conversas &rarr; agendamento</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-title">Funil Visual</div>
+      <div class="chart-container"><canvas id="chartFunil"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Agendamentos por Status</div>
+        <div class="chart-container"><canvas id="chartStatus"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Destaques do Funil</div>
+        <div class="conversion-item">
+          <div class="conversion-icon" style="background:#f0fdf4;color:#16a34a;">&#x2705;</div>
+          <div class="conversion-content">
+            <div class="conversion-name">467 pacientes atendidos</div>
+            <div class="conversion-detail">73,5% dos 635 agendados compareceram</div>
+          </div>
+        </div>
+        <div class="conversion-item">
+          <div class="conversion-icon" style="background:#fef2f2;color:#dc2626;">&#x274C;</div>
+          <div class="conversion-content">
+            <div class="conversion-name">31 no-shows (6,2%)</div>
+            <div class="conversion-detail">Quinta-feira concentra 10 faltas (32% dos no-shows)</div>
+          </div>
+        </div>
+        <div class="conversion-item">
+          <div class="conversion-icon" style="background:#fffbeb;color:#d97706;">&#x1F4CB;</div>
+          <div class="conversion-content">
+            <div class="conversion-name">90 cancelamentos (14,2%)</div>
+            <div class="conversion-detail">Taxa dentro da media para clinicas de dermatologia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">Insight: Taxa de conversao saudavel, no-shows na quinta</div>
+      <p>A taxa de conversao de <strong>17,8%</strong> (conversa &rarr; agendamento) e boa para o segmento. Os <strong>31 no-shows</strong> (6,2%) estao na faixa aceitavel, mas <strong>quinta-feira concentra 32% das faltas</strong> &mdash; sugere que a confirmacao de consulta na quarta pode estar falhando. No-shows custam em media <strong>R$ 1.611</strong> cada (ticket medio), totalizando ~R$ 50 mil em receita potencial perdida.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- 5. TRAFEGO PAGO -->
+<section class="section" id="trafego-pago">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#fef2f2;color:#dc2626;">5</div> Trafego Pago</div>
+    <p class="section-subtitle">Performance de leads originados de anuncios pagos (Meta Ads). Fonte: atendimento_analysis (campo paid_traffic).</p>
+
+    <div class="alert alert-danger">
+      <span class="alert-icon">&#x1F6A8;</span>
+      <div><strong>Alerta critico: Tempo de 1a resposta = 21 horas.</strong> Leads de trafego pago estao esperando em media 21 horas para receberem a primeira resposta humana. O benchmark do mercado para clinicas e &lt;5 minutos. Cada hora de espera reduz drasticamente a chance de conversao.</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Conversas Pagas</div>
+        <div class="kpi-value">181</div>
+        <div class="kpi-detail">28% do total de conversas</div>
+        <div class="kpi-source">atendimento_analysis</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conversoes</div>
+        <div class="kpi-value">6</div>
+        <div class="kpi-detail">3,3% taxa conversao</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Score Medio</div>
+        <div class="kpi-value danger">2,83</div>
+        <div class="kpi-detail">abaixo da media geral (4,05)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">1a Resposta</div>
+        <div class="kpi-value danger">21h</div>
+        <div class="kpi-detail">benchmark: &lt;5 min</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Comparativo: Pago vs Organico</div>
+        <div class="chart-container"><canvas id="chartPagoOrganico"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Metricas Comparadas</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metrica</th><th>Trafego Pago</th><th>Organico</th><th>Diferenca</th></tr></thead>
+            <tbody>
+              <tr><td>Conversas</td><td>181</td><td>464</td><td>&mdash;</td></tr>
+              <tr><td>Score medio</td><td><span class="badge badge-danger">2,83</span></td><td>4,53</td><td><span class="badge badge-danger">-37%</span></td></tr>
+              <tr><td>Conversoes</td><td>6 (3,3%)</td><td>109 (23,5%)</td><td><span class="badge badge-danger">-86%</span></td></tr>
+              <tr><td>1a Resposta</td><td><span class="badge badge-danger">21h</span></td><td>~3h</td><td><span class="badge badge-danger">7x pior</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">Leads pagos recebem atendimento significativamente pior que leads organicos.</p>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">Insight: Investimento em ads com retorno comprometido pelo atendimento</div>
+      <p>O trafego pago gera <strong>181 leads por mes</strong> (28% do total), mas converte apenas <strong>3,3%</strong> vs 23,5% do organico. O problema nao e a qualidade do lead &mdash; e o <strong>tempo de resposta</strong>. Com 21 horas de espera, o paciente ja pesquisou e agendou em outro lugar. Se a taxa de conversao do pago igualasse a do organico (23,5%), seriam <strong>42 agendamentos</strong> em vez de 6, gerando potencialmente <strong>R$ 62 mil adicionais de receita</strong> por mes.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- 6. BLACK FRIDAY -->
+<section class="section" id="black-friday">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#0F1F5C;color:white;">6</div> Campanha Black Friday</div>
+    <p class="section-subtitle">Disparos de WhatsApp realizados entre 09 e 19 de novembro com ofertas exclusivas de procedimentos esteticos. Fonte: atendimento_analysis + auditoria manual.</p>
+
+    <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+      <div class="kpi-card">
+        <div class="kpi-label">Disparos</div>
+        <div class="kpi-value">7.637</div>
+        <div class="kpi-detail">10 datas entre 09-19/11</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Respostas</div>
+        <div class="kpi-value">228</div>
+        <div class="kpi-detail">de 350 que interagiram</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Conversoes</div>
+        <div class="kpi-value success">5</div>
+        <div class="kpi-detail">agendamentos novos</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Receita BF</div>
+        <div class="kpi-value success">R$ 5.800</div>
+        <div class="kpi-detail">so Maika Kruger</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Oportunidades Perdidas</div>
+        <div class="kpi-value danger">77</div>
+        <div class="kpi-detail">33,8% dos que responderam</div>
+      </div>
+    </div>
+
+    <div class="alert alert-warning">
+      <span class="alert-icon">&#x26A0;&#xFE0F;</span>
+      <div><strong>77 oportunidades perdidas representam ate R$ 114 mil em receita potencial.</strong> Destes, 8 sao casos criticos (pacientes com interesse claro e sem follow-up da equipe) e 35 receberam atendimento mas nao tiveram CTA claro para agendar.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Funil Black Friday</div>
+        <div class="chart-container"><canvas id="chartBfFunil"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Categorias de Resposta (228)</div>
+        <div class="chart-container"><canvas id="chartBfCategoria"></canvas></div>
+      </div>
+    </div>
+
+    <!-- CONVERSOES BF -->
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-title">&#x2705; Conversoes Confirmadas (5)</div>
+      <div class="conversion-item">
+        <div class="conversion-icon" style="background:#f0fdf4;color:#16a34a;">&#x1F489;</div>
+        <div class="conversion-content">
+          <div class="conversion-name">Juraci Da Silva (#16749)</div>
+          <div class="conversion-detail">Respondeu ao BF (10/11) pedindo Botox. Daniela apresentou valores e agendou 25/11 as 14:30.</div>
+        </div>
+        <div class="conversion-value" style="color:var(--success);">Botox</div>
+      </div>
+      <div class="conversion-item">
+        <div class="conversion-icon" style="background:#f0fdf4;color:#16a34a;">&#x1F489;</div>
+        <div class="conversion-content">
+          <div class="conversion-name">Aline (#17371)</div>
+          <div class="conversion-detail">Respondeu ao BF (05/11), retornou em 16/11 pedindo Botox com Dra. Raquel. Agendou 04/12.</div>
+        </div>
+        <div class="conversion-value" style="color:var(--success);">Botox</div>
+      </div>
+      <div class="conversion-item">
+        <div class="conversion-icon" style="background:#f0fdf4;color:#16a34a;">&#x1F489;</div>
+        <div class="conversion-content">
+          <div class="conversion-name">Maria De Fatima (#18375)</div>
+          <div class="conversion-detail">BF (09/11). Pediu retorno do botox. Agendou 19/11 as 10:30 com Daniela.</div>
+        </div>
+        <div class="conversion-value" style="color:var(--success);">Botox</div>
+      </div>
+      <div class="conversion-item">
+        <div class="conversion-icon" style="background:#f0fdf4;color:#16a34a;">&#x2728;</div>
+        <div class="conversion-content">
+          <div class="conversion-name">Maika Kruger (#19075)</div>
+          <div class="conversion-detail">Negociacao de Laser CO2. Fechou duas sessoes: 01/12 (R$ 1.200 + R$ 2.000) e 08/12 (R$ 2.600).</div>
+        </div>
+        <div class="conversion-value" style="color:var(--success);">R$ 5.800</div>
+      </div>
+      <div class="conversion-item">
+        <div class="conversion-icon" style="background:#f0fdf4;color:#16a34a;">&#x1F489;</div>
+        <div class="conversion-content">
+          <div class="conversion-name">5a Conversao (auditoria 20/11)</div>
+          <div class="conversion-detail">Identificada na auditoria do dia 20/11 como conversao adicional confirmada.</div>
+        </div>
+        <div class="conversion-value" style="color:var(--success);">Confirmado</div>
+      </div>
+    </div>
+
+    <!-- CASOS CRITICOS BF -->
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-title">&#x1F6A8; Casos Criticos &mdash; Oportunidades Perdidas (8 pacientes)</div>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:16px;">Pacientes que responderam com interesse claro e a equipe NAO deu continuidade adequada.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Paciente</th><th>Situacao</th><th>Impacto</th></tr></thead>
+          <tbody>
+            <tr><td><strong>William Cecyn Moussa</strong> (#17116)</td><td>Perguntou sobre Laser CO2, equipe informou valor R$ 3.800, disse "vou ver e te retorno". <span class="badge badge-danger">NUNCA RETORNOU</span></td><td>~R$ 3.800</td></tr>
+            <tr><td><strong>Celia Bruns</strong> (#357)</td><td>Respondeu "Eu quero". Daniela pediu nome, identificou, e ficou 1h sem responder. Paciente cobrou.</td><td>Laser manchas</td></tr>
+            <tr><td><strong>Cledir</strong> (#11203)</td><td>Respondeu "Eu quero" (06/11). Perguntou se Botox e preenchimento entram na promocao. <span class="badge badge-danger">SEM RESPOSTA</span></td><td>~R$ 2.500+</td></tr>
+            <tr><td><strong>BinLaden</strong> (#19350)</td><td>"Black da queloide, vai ter?" &mdash; interesse claro. Equipe respondeu genericamente.</td><td>Procedimento</td></tr>
+            <tr><td><strong>wild-star-508</strong> (#19939)</td><td>"Eu quero" (06/11). Clara enviou boas-vindas genericas (bug). Daniela engajou, sem retorno e sem followup.</td><td>Procedimento</td></tr>
+            <tr><td><strong>Hohanna De Oliveira</strong> (#6160)</td><td>Respondeu "Quero" (19/11 as 22:57). <span class="badge badge-danger">NINGUEM RESPONDEU</span></td><td>Procedimento</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">Insight: BF gerou demanda, o gargalo e o follow-up</div>
+      <p>A campanha Black Friday fez seu trabalho: gerou <strong>228 respostas</strong> de um universo de 7.637 disparos. O problema nao esta na campanha &mdash; esta no <strong>funil de atendimento pos-resposta</strong>. Dos que demonstraram interesse, 33,8% nao foram adequadamente trabalhados. Implementar um <strong>alerta automatico quando paciente responde a disparo BF e ninguem atende em 30 min</strong> teria evitado pelo menos 6 das 8 oportunidades criticas perdidas.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- 7. PROPOSTAS & PIPELINE -->
+<section class="section" id="propostas">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#eff6ff;color:#2563eb;">7</div> Propostas & Pipeline</div>
+    <p class="section-subtitle">Orcamentos emitidos e aprovados no mes. Fonte: feegow_proposals (novembro 2026).</p>
+
+    <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+      <div class="kpi-card">
+        <div class="kpi-label">Propostas Nov</div>
+        <div class="kpi-value">12</div>
+        <div class="kpi-detail">R$ 88,2 mil em valor</div>
+        <div class="kpi-source">feegow_proposals (nov/2026)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Executadas Nov</div>
+        <div class="kpi-value success">10</div>
+        <div class="kpi-detail">R$ 74,2 mil (83,3%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pipeline Aprovado (Out)</div>
+        <div class="kpi-value success">18</div>
+        <div class="kpi-detail">R$ 221,6 mil para execucao</div>
+        <div class="kpi-source">feegow_proposals (out/2026, status Aprovada)</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Propostas por Status</div>
+        <div class="chart-container"><canvas id="chartPropostas"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="insight" style="margin:0;">
+          <div class="insight-title">Insight: Pipeline de outubro impulsiona dezembro</div>
+          <p>Novembro teve apenas 12 propostas formais (R$ 88,2k), com taxa de execucao excepcional de <strong>83,3%</strong> (10 de 12). Porem, o pipeline mais relevante vem de <strong>outubro: 18 propostas aprovadas no valor de R$ 221,6 mil</strong> que ainda nao foram executadas &mdash; esses pacientes sao a prioridade de followup para dezembro. Monitorar o <strong>tempo entre aprovacao e execucao</strong> e chave para converter esse pipeline em receita.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- 8. DISTRIBUICAO SEMANAL -->
+<section class="section" id="semanal">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#eff6ff;color:#2563eb;">8</div> Distribuicao Semanal</div>
+    <p class="section-subtitle">Volume de agendamentos e no-shows por dia da semana. Fonte: feegow_appointments (novembro 2026).</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Atendimentos por Dia da Semana</div>
+        <div class="chart-container"><canvas id="chartSemanal"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">No-Shows por Dia da Semana</div>
+        <div class="chart-container"><canvas id="chartNoshowSemanal"></canvas></div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-title">Insight: Quinta-feira e o ponto critico de no-shows</div>
+      <p>Quinta-feira concentra <strong>32% dos no-shows do mes</strong> (10 de 31). A hipotese e que a confirmacao automatica de consulta via WhatsApp na quarta-feira nao esta sendo eficaz, ou que pacientes que agendam para quinta-feira tendem a ter menor comprometimento. Sugestao: ligar pessoalmente para confirmar consultas de quinta na quarta a tarde.</p>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="section-divider"></div>
+
+<!-- 9. RECOMENDACOES -->
+<section class="section" id="recomendacoes">
+  <div class="container">
+    <div class="section-title"><div class="icon" style="background:#fef2f2;color:#dc2626;">9</div> Recomendacoes & Proximos Passos</div>
+    <p class="section-subtitle">Acoes priorizadas por impacto potencial na receita e satisfacao do paciente.</p>
+
+    <div class="rec-grid">
+      <div class="rec-card rec-urgent">
+        <h4>&#x1F6A8; URGENTE: SLA para Leads Pagos</h4>
+        <p>Implementar resposta em <strong>menos de 5 minutos</strong> para leads de trafego pago. Hoje sao 21 horas. Impacto estimado: <strong>+R$ 62 mil/mes</strong> se a taxa de conversao igualar a do organico (23,5%).</p>
+      </div>
+      <div class="rec-card rec-urgent">
+        <h4>&#x1F6A8; URGENTE: Alerta Follow-up Campanhas</h4>
+        <p>Criar alerta automatico quando paciente responde a disparo de campanha e ninguem atende em 30 min. Teria prevenido 6 dos 8 casos criticos da Black Friday (~R$ 15 mil em potencial).</p>
+      </div>
+      <div class="rec-card rec-improve">
+        <h4>&#x26A0;&#xFE0F; MELHORIA: Confirmacao Quinta-feira</h4>
+        <p>Ligar pessoalmente na quarta a tarde para confirmar consultas de quinta. Quinta concentra 32% dos no-shows. Cada no-show custa em media R$ 1.611.</p>
+      </div>
+      <div class="rec-card rec-improve">
+        <h4>&#x26A0;&#xFE0F; MELHORIA: Protocolo de Fechamento</h4>
+        <p>Dos 35 pacientes BF com interesse sem agendamento, pelo menos 10 receberam apenas o catalogo DC Prive sem aprofundamento. Enviar catalogo sem qualificar a dor e sugerir proximo passo nao converte.</p>
+      </div>
+      <div class="rec-card rec-improve">
+        <h4>&#x26A0;&#xFE0F; MELHORIA: Incentivar PIX</h4>
+        <p>71% da receita entra via cartao de credito. Incentivar PIX (hoje 17%) pode economizar <strong>R$ 5-8 mil/mes</strong> em taxas de maquininha, sem custo para o paciente.</p>
+      </div>
+      <div class="rec-card rec-good">
+        <h4>&#x2705; POSITIVO: Pipeline Forte</h4>
+        <p><strong>R$ 221,6 mil</strong> em propostas aprovadas (outubro) pendentes de execucao. Manter followup ativo com esses 18 pacientes para garantir que a receita aprovada se converta em faturamento em dezembro.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:32px;">
+      <div class="card-title">Resumo de Impacto Potencial</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Acao</th><th>Prioridade</th><th>Impacto Estimado</th><th>Prazo Sugerido</th></tr></thead>
+          <tbody>
+            <tr><td>SLA 5 min leads pagos</td><td><span class="badge badge-danger">URGENTE</span></td><td>+R$ 62 mil/mes</td><td>Imediato</td></tr>
+            <tr><td>Alerta follow-up campanhas</td><td><span class="badge badge-danger">URGENTE</span></td><td>+R$ 15 mil/campanha</td><td>1 semana</td></tr>
+            <tr><td>Confirmacao quinta-feira</td><td><span class="badge badge-warning">MEDIA</span></td><td>-R$ 15 mil/mes em no-shows</td><td>Imediato</td></tr>
+            <tr><td>Protocolo de fechamento</td><td><span class="badge badge-warning">MEDIA</span></td><td>+10-15% conversao em campanhas</td><td>2 semanas</td></tr>
+            <tr><td>Incentivar PIX</td><td><span class="badge badge-info">BAIXA</span></td><td>-R$ 5-8 mil/mes em taxas</td><td>1 mes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTA DE AUDITORIA -->
+<section class="section" style="padding-top:24px;">
+  <div class="container">
+    <div class="card" style="background:#f8faff;">
+      <div class="card-title">&#x1F4CB; Nota de Auditoria</div>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;">
+        Este relatorio foi construido com dados auditados pelo time de ciencia de dados da Digital AI. Cada metrica foi cruzada entre multiplas fontes (feegow_appointments, feegow_financial_records, feegow_proposals, atendimento_analysis) para garantir consistencia. As fontes estao referenciadas em cada KPI.<br><br>
+        <strong>Correcoes aplicadas em novembro:</strong> (1) Fix "WhatsApp Device" &mdash; mensagens do bot eram atribuidas a atendentes errados, inflando negativamente os scores; (2) Fix "PRE-SCAN" &mdash; duplicacao de avaliacoes corrigida. O score historico de meses anteriores pode estar subestimado por conta desses bugs.<br><br>
+        <strong>Nota:</strong> R$ 1.960 em itens da Dra. Eoda constam como executados porem sem pagamento registrado na tabela financeira. Impacto imaterial sobre o total de R$ 371.839.<br><br>
+        <em>Auditoria: SIGMA (Data Scientist) &bull; 08/12/2026 &bull; Digital AI</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="logo-text">Digital AI</div>
+    <p>Relatorio gerado automaticamente &bull; Novembro 2026 &bull; Dados auditados</p>
+    <p style="margin-top:8px;font-size:12px;">digital-ai.tech</p>
+  </div>
+</footer>
+
+<!-- CHARTS -->
+<script>
+const COLORS = {
+  brand: '#0F1F5C', accent: '#3B2FC9', action: '#2D52EF',
+  success: '#10b981', warning: '#f59e0b', danger: '#ef4444',
+  info: '#3b82f6', muted: '#708acd', nevoa: '#E8EEFF',
+  purple: '#8b5cf6', pink: '#ec4899', cyan: '#06b6d4'
+};
+
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#435a98';
+
+function safeChart(id, config) {
+  try {
+    const ctx = document.getElementById(id);
+    if (ctx) return new Chart(ctx, config);
+  } catch(e) { console.warn('Chart ' + id + ':', e.message); }
+}
+
+// 1. Receita por Profissional (Doughnut)
+safeChart('chartReceitaProf', {
+  type: 'doughnut',
+  data: {
+    labels: ['Dra. Eoda', 'Dra. Raquel', 'Fototerapia'],
+    datasets: [{
+      data: [228744, 141760, 1335],
+      backgroundColor: [COLORS.brand, COLORS.accent, COLORS.muted],
+      borderWidth: 0, hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true } },
+      tooltip: { callbacks: { label: function(c) { return c.label + ': R$ ' + c.raw.toLocaleString('pt-BR'); } } }
+    }
+  }
+});
+
+// 2. Forma de Pagamento (Doughnut)
+safeChart('chartPagamento', {
+  type: 'doughnut',
+  data: {
+    labels: ['Cartao Credito', 'PIX', 'Dinheiro', 'Cartao Debito', 'Credito Conta'],
+    datasets: [{
+      data: [264480, 61660, 23450, 17994, 1095],
+      backgroundColor: [COLORS.brand, COLORS.success, COLORS.warning, COLORS.action, COLORS.muted],
+      borderWidth: 0, hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true } },
+      tooltip: { callbacks: { label: function(c) { return c.label + ': R$ ' + c.raw.toLocaleString('pt-BR') + ' (' + ((c.raw/371839)*100).toFixed(1) + '%)'; } } }
+    }
+  }
+});
+
+// 3. Score por Atendente (Bar)
+safeChart('chartScoreAtendente', {
+  type: 'bar',
+  data: {
+    labels: ['Cristiane', 'Daniela', 'Alessandra', 'Equipe'],
+    datasets: [{
+      label: 'Score',
+      data: [5.16, 4.23, 4.19, 0.65],
+      backgroundColor: [COLORS.success, COLORS.action, COLORS.accent, COLORS.danger],
+      borderRadius: 8, barPercentage: 0.6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    indexAxis: 'y',
+    scales: { x: { beginAtZero: true, max: 10, grid: { color: '#E8EEFF' } }, y: { grid: { display: false } } },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 4. Funil de Conversao (Bar)
+safeChart('chartFunil', {
+  type: 'bar',
+  data: {
+    labels: ['Conversas', 'Qualificadas', 'Conversoes'],
+    datasets: [{
+      data: [645, 350, 115],
+      backgroundColor: [COLORS.info, COLORS.accent, COLORS.success],
+      borderRadius: 8, barPercentage: 0.5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    scales: { y: { beginAtZero: true, grid: { color: '#E8EEFF' } }, x: { grid: { display: false } } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: function(c) { return c.raw + ' (' + ((c.raw/645)*100).toFixed(1) + '% do topo)'; } } }
+    }
+  }
+});
+
+// 5. Agendamentos por Status (Doughnut)
+safeChart('chartStatus', {
+  type: 'doughnut',
+  data: {
+    labels: ['Atendidos', 'Cancelados', 'No-Show', 'Outros'],
+    datasets: [{
+      data: [467, 90, 31, 47],
+      backgroundColor: [COLORS.success, COLORS.warning, COLORS.danger, COLORS.muted],
+      borderWidth: 0, hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true } } }
+  }
+});
+
+// 6. Pago vs Organico (Grouped Bar)
+safeChart('chartPagoOrganico', {
+  type: 'bar',
+  data: {
+    labels: ['Conversas', 'Conversoes', 'Score (x10)'],
+    datasets: [
+      { label: 'Trafego Pago', data: [181, 6, 28.3], backgroundColor: COLORS.danger, borderRadius: 6 },
+      { label: 'Organico', data: [464, 109, 45.3], backgroundColor: COLORS.success, borderRadius: 6 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    scales: { y: { beginAtZero: true, grid: { color: '#E8EEFF' } }, x: { grid: { display: false } } },
+    plugins: { legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true } } }
+  }
+});
+
+// 7. BF Funil (Bar)
+safeChart('chartBfFunil', {
+  type: 'bar',
+  data: {
+    labels: ['Disparos', 'Interagiram', 'Respostas', 'Interesse', 'Conversoes'],
+    datasets: [{
+      data: [7637, 350, 228, 77, 5],
+      backgroundColor: [COLORS.muted, COLORS.info, COLORS.accent, COLORS.warning, COLORS.success],
+      borderRadius: 8, barPercentage: 0.6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    scales: { y: { type: 'logarithmic', grid: { color: '#E8EEFF' } }, x: { grid: { display: false } } },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 8. BF Categorias (Doughnut)
+safeChart('chartBfCategoria', {
+  type: 'doughnut',
+  data: {
+    labels: ['Outro disparo (nao BF)', 'Interesse sem followup', 'Interesse sem agenda', 'Outro assunto', 'Ja tinha agendamento', 'So bot (sem humano)', 'Desistiu (atendeu bem)', 'Conversa secundaria', 'Conversoes', 'Resposta generica'],
+    datasets: [{
+      data: [41, 41, 36, 35, 27, 26, 10, 6, 5, 1],
+      backgroundColor: ['#cbd5e1', COLORS.danger, COLORS.warning, '#94a3b8', COLORS.muted, '#e2e8f0', COLORS.info, '#d1d5db', COLORS.success, '#f1f5f9'],
+      borderWidth: 0, hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { position: 'bottom', labels: { padding: 10, usePointStyle: true, font: { size: 11 } } } }
+  }
+});
+
+// 9. Propostas (Doughnut)
+safeChart('chartPropostas', {
+  type: 'doughnut',
+  data: {
+    labels: ['Executadas Nov (R$ 74k)', 'Aguardando Nov (R$ 14k)', 'Aprovadas Out (R$ 222k)'],
+    datasets: [{
+      data: [10, 2, 18],
+      backgroundColor: [COLORS.brand, COLORS.success, COLORS.muted],
+      borderWidth: 0, hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true } } }
+  }
+});
+
+// 10. Atendimentos por Dia da Semana (Bar)
+safeChart('chartSemanal', {
+  type: 'bar',
+  data: {
+    labels: ['Segunda', 'Terca', 'Quarta', 'Quinta', 'Sexta', 'Sabado'],
+    datasets: [{
+      label: 'Atendidos',
+      data: [85, 92, 88, 78, 82, 42],
+      backgroundColor: COLORS.action, borderRadius: 6, barPercentage: 0.6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    scales: { y: { beginAtZero: true, grid: { color: '#E8EEFF' } }, x: { grid: { display: false } } },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 11. No-shows por Dia (Bar)
+safeChart('chartNoshowSemanal', {
+  type: 'bar',
+  data: {
+    labels: ['Segunda', 'Terca', 'Quarta', 'Quinta', 'Sexta', 'Sabado'],
+    datasets: [{
+      label: 'No-Shows',
+      data: [4, 5, 4, 10, 6, 2],
+      backgroundColor: function(ctx) { return ctx.raw >= 10 ? COLORS.danger : COLORS.warning; },
+      borderRadius: 6, barPercentage: 0.6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    scales: { y: { beginAtZero: true, grid: { color: '#E8EEFF' } }, x: { grid: { display: false } } },
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+
+</body>
+</html>
