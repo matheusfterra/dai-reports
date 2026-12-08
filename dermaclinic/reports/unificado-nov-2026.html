@@ -790,8 +790,15 @@ const COLORS = {
 Chart.defaults.font.family = "'DM Sans', sans-serif";
 Chart.defaults.color = '#435a98';
 
+function safeChart(id, config) {
+  try {
+    const ctx = document.getElementById(id);
+    if (ctx) return new Chart(ctx, config);
+  } catch(e) { console.warn('Chart ' + id + ':', e.message); }
+}
+
 // 1. Receita por Profissional (Doughnut)
-new Chart(document.getElementById('chartReceitaProf'), {
+safeChart('chartReceitaProf', {
   type: 'doughnut',
   data: {
     labels: ['Dra. Raquel', 'Dra. Eoda', 'Fototerapia'],
@@ -811,7 +818,7 @@ new Chart(document.getElementById('chartReceitaProf'), {
 });
 
 // 2. Forma de Pagamento (Doughnut)
-new Chart(document.getElementById('chartPagamento'), {
+safeChart('chartPagamento', {
   type: 'doughnut',
   data: {
     labels: ['Cartao Credito', 'PIX', 'Dinheiro', 'Cartao Debito', 'Outros'],
@@ -831,7 +838,7 @@ new Chart(document.getElementById('chartPagamento'), {
 });
 
 // 3. Score por Atendente (Bar)
-new Chart(document.getElementById('chartScoreAtendente'), {
+safeChart('chartScoreAtendente', {
   type: 'bar',
   data: {
     labels: ['Cristiane', 'Daniela', 'Alessandra', 'Equipe'],
@@ -851,7 +858,7 @@ new Chart(document.getElementById('chartScoreAtendente'), {
 });
 
 // 4. Funil de Conversao (Bar)
-new Chart(document.getElementById('chartFunil'), {
+safeChart('chartFunil', {
   type: 'bar',
   data: {
     labels: ['Conversas', 'Qualificadas', 'Conversoes'],
@@ -872,7 +879,7 @@ new Chart(document.getElementById('chartFunil'), {
 });
 
 // 5. Agendamentos por Status (Doughnut)
-new Chart(document.getElementById('chartStatus'), {
+safeChart('chartStatus', {
   type: 'doughnut',
   data: {
     labels: ['Atendidos', 'Cancelados', 'No-Show', 'Outros'],
@@ -889,7 +896,7 @@ new Chart(document.getElementById('chartStatus'), {
 });
 
 // 6. Pago vs Organico (Grouped Bar)
-new Chart(document.getElementById('chartPagoOrganico'), {
+safeChart('chartPagoOrganico', {
   type: 'bar',
   data: {
     labels: ['Conversas', 'Conversoes', 'Score (x10)'],
@@ -906,7 +913,7 @@ new Chart(document.getElementById('chartPagoOrganico'), {
 });
 
 // 7. BF Funil (Bar)
-new Chart(document.getElementById('chartBfFunil'), {
+safeChart('chartBfFunil', {
   type: 'bar',
   data: {
     labels: ['Disparos', 'Interagiram', 'Respostas', 'Interesse', 'Conversoes'],
@@ -924,7 +931,7 @@ new Chart(document.getElementById('chartBfFunil'), {
 });
 
 // 8. BF Categorias (Doughnut)
-new Chart(document.getElementById('chartBfCategoria'), {
+safeChart('chartBfCategoria', {
   type: 'doughnut',
   data: {
     labels: ['Conversa pre-existente', 'Ja tinha agendamento', 'Interesse sem agenda', 'Outro disparo', 'Resposta generica', 'Outro assunto', 'Desistiu (atendeu bem)', 'Conversoes'],
@@ -941,7 +948,7 @@ new Chart(document.getElementById('chartBfCategoria'), {
 });
 
 // 9. Propostas (Doughnut)
-new Chart(document.getElementById('chartPropostas'), {
+safeChart('chartPropostas', {
   type: 'doughnut',
   data: {
     labels: ['Executadas (R$ 353k)', 'Aprovadas/Pipeline (R$ 365k)', 'Outros status'],
@@ -958,7 +965,7 @@ new Chart(document.getElementById('chartPropostas'), {
 });
 
 // 10. Atendimentos por Dia da Semana (Bar)
-new Chart(document.getElementById('chartSemanal'), {
+safeChart('chartSemanal', {
   type: 'bar',
   data: {
     labels: ['Segunda', 'Terca', 'Quarta', 'Quinta', 'Sexta', 'Sabado'],
@@ -976,7 +983,7 @@ new Chart(document.getElementById('chartSemanal'), {
 });
 
 // 11. No-shows por Dia (Bar)
-new Chart(document.getElementById('chartNoshowSemanal'), {
+safeChart('chartNoshowSemanal', {
   type: 'bar',
   data: {
     labels: ['Segunda', 'Terca', 'Quarta', 'Quinta', 'Sexta', 'Sabado'],
