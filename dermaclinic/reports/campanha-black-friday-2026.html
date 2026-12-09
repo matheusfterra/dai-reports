@@ -6,12 +6,13 @@
   <title>Campanha Black Friday 2026 | DermaClinic</title>
   <link rel="stylesheet" href="../../_shared/style.css" />
   <style>
+    /* ============ PAGE HERO ============ */
     .page-hero {
-      background: linear-gradient(135deg, rgba(168,85,247,.08) 0%, rgba(251,191,36,.05) 100%);
+      background: linear-gradient(135deg, rgba(168,85,247,.06) 0%, rgba(45,228,169,.04) 50%, rgba(251,191,36,.03) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 24px 18px;
-      margin-bottom: 16px;
+      padding: 28px 28px 24px;
+      margin-bottom: 20px;
       position: relative;
       overflow: hidden;
     }
@@ -20,25 +21,27 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, #a855f7, #f472b6);
+      background: linear-gradient(90deg, #a855f7, #2de4a9, #fbbf24);
     }
     .page-hero-title {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .page-hero-meta {
       font-size: 12px;
       color: var(--text-subtle);
       display: flex;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
+      margin-top: 4px;
     }
-    .tag-andamento {
+    .tag {
       display: inline-block;
       font-size: 10px;
       font-weight: 700;
@@ -46,65 +49,77 @@
       letter-spacing: .08em;
       padding: 3px 10px;
       border-radius: 100px;
-      background: rgba(45,228,169,.15);
-      color: #2de4a9;
       vertical-align: middle;
     }
-    .tag-rev2 {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      padding: 3px 10px;
-      border-radius: 100px;
-      background: rgba(168,85,247,.15);
-      color: #a855f7;
-      vertical-align: middle;
-    }
-    .hero-grid {
+    .tag-done { background: rgba(45,228,169,.12); color: #2de4a9; }
+    .tag-rev { background: rgba(168,85,247,.12); color: #a855f7; }
+
+    /* ============ KPI GRID ============ */
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    @media (max-width: 640px) { .hero-grid { grid-template-columns: repeat(2, 1fr); } }
-    .hero-card {
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px 20px;
       position: relative;
       overflow: hidden;
     }
-    .hero-card::after {
+    .kpi::after {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 2px;
       background: var(--c, var(--brand));
     }
-    .hero-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--text-subtle); margin-bottom: 10px; }
-    .hero-value { font-size: 38px; font-weight: 800; line-height: 1; color: var(--c, var(--text)); margin-bottom: 5px; letter-spacing: -1px; }
-    .hero-sub { font-size: 11px; color: var(--text-subtle); }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
-    .panel { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
-    .panel-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-subtle); margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
-    .panel-label-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--brand)); flex-shrink: 0; }
-    .funnel-list { display: flex; flex-direction: column; gap: 4px; }
-    .funnel-stage { display: flex; flex-direction: column; gap: 5px; }
-    .funnel-meta { display: flex; justify-content: space-between; align-items: center; }
-    .funnel-name { font-size: 12px; color: var(--text-muted); }
-    .funnel-right { display: flex; align-items: center; gap: 8px; }
-    .funnel-num { font-size: 15px; font-weight: 700; color: var(--text); }
-    .funnel-rate { font-size: 11px; color: var(--text-subtle); background: rgba(255,255,255,.04); padding: 1px 7px; border-radius: 100px; }
-    .funnel-track { height: 30px; background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
-    .funnel-fill { height: 100%; border-radius: var(--radius-sm); width: 0%; transition: width 1.1s cubic-bezier(.4,0,.2,1); position: relative; }
-    .funnel-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.08) 100%); }
-    .funnel-arrow { text-align: center; font-size: 10px; color: var(--text-subtle); padding: 1px 0; display: flex; align-items: center; gap: 8px; }
-    .funnel-arrow-line { flex: 1; height: 1px; background: var(--border); }
-    .funnel-arrow-text { white-space: nowrap; }
+    .kpi-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-subtle); margin-bottom: 10px; }
+    .kpi-value { font-size: 36px; font-weight: 800; line-height: 1; color: var(--c, var(--text)); margin-bottom: 5px; letter-spacing: -1px; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+    /* ============ LAYOUT ============ */
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .row2, .row3 { grid-template-columns: 1fr; } }
+
+    /* ============ PANELS ============ */
+    .panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-subtle);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ============ FUNIL ============ */
+    .funnel { display: flex; flex-direction: column; gap: 4px; }
+    .f-step { display: flex; flex-direction: column; gap: 5px; }
+    .f-head { display: flex; justify-content: space-between; align-items: center; }
+    .f-name { font-size: 12px; color: var(--text-muted); }
+    .f-right { display: flex; align-items: center; gap: 8px; }
+    .f-num { font-size: 15px; font-weight: 700; color: var(--text); }
+    .f-rate { font-size: 11px; color: var(--text-subtle); background: rgba(255,255,255,.04); padding: 1px 7px; border-radius: 100px; }
+    .f-bar { height: 28px; background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.04); border-radius: var(--radius-sm); overflow: hidden; }
+    .f-fill { height: 100%; border-radius: var(--radius-sm); width: 0%; transition: width 1.1s cubic-bezier(.4,0,.2,1); }
+    .f-arrow { text-align: center; font-size: 10px; color: var(--text-subtle); padding: 1px 0; display: flex; align-items: center; gap: 8px; }
+    .f-arrow-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* ============ DONUT ============ */
     .donut-wrap { display: flex; align-items: center; gap: 20px; }
     .donut-svg { flex-shrink: 0; }
     .donut-legend { display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -112,23 +127,37 @@
     .dl-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
     .dl-label { font-size: 12px; color: var(--text-muted); flex: 1; }
     .dl-num { font-size: 15px; font-weight: 800; color: var(--text); }
-    .dl-pct { font-size: 11px; color: var(--text-subtle); width: 34px; text-align: right; }
+    .dl-pct { font-size: 11px; color: var(--text-subtle); width: 36px; text-align: right; }
     .donut-seg { stroke-dasharray: 0 326.7; transition: stroke-dasharray 1.2s cubic-bezier(.4,0,.2,1); }
-    .section-sep { display: flex; align-items: center; gap: 12px; margin: 20px 0 14px; }
-    .section-sep-line { flex: 1; height: 1px; background: var(--border); }
-    .section-sep-text { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-subtle); white-space: nowrap; }
-    .insight { background: rgba(45,228,169,.07); border-left: 3px solid var(--teal); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
+
+    /* ============ INSIGHTS ============ */
+    .insight {
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.6;
+      border-left: 3px solid;
+    }
     .insight strong { color: var(--text); }
-    .insight-warn { background: rgba(251,191,36,.07); border-left: 3px solid var(--amber); }
-    .insight-info { background: rgba(168,85,247,.07); border-left: 3px solid #a855f7; }
-    .insight-danger { background: rgba(248,113,113,.07); border-left: 3px solid #f87171; }
-    .conv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    @media (max-width: 640px) { .conv-grid { grid-template-columns: 1fr; } }
+    .insight-teal { background: rgba(45,228,169,.06); border-color: var(--teal); }
+    .insight-amber { background: rgba(251,191,36,.06); border-color: var(--amber); }
+    .insight-red { background: rgba(248,113,113,.06); border-color: #f87171; }
+    .insight-purple { background: rgba(168,85,247,.06); border-color: #a855f7; }
+
+    /* ============ SECTION SEP ============ */
+    .sep { display: flex; align-items: center; gap: 12px; margin: 24px 0 16px; }
+    .sep-line { flex: 1; height: 1px; background: var(--border); }
+    .sep-text { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-subtle); white-space: nowrap; }
+
+    /* ============ CONVERSION CARDS ============ */
+    .conv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .conv-card {
       background: var(--surface-2);
-      border: 1px solid rgba(45,228,169,.25);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 16px 18px;
       position: relative;
       overflow: hidden;
     }
@@ -137,59 +166,79 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 2px;
-      background: var(--teal);
+      background: var(--c, var(--teal));
     }
-    .conv-card.conv-warn { border-color: rgba(251,191,36,.25); }
-    .conv-card.conv-warn::before { background: var(--amber); }
-    .conv-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .conv-proc { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; line-height: 1.4; }
-    .conv-meta { display: flex; justify-content: space-between; align-items: center; }
-    .conv-date { font-size: 11px; color: var(--text-subtle); }
-    .conv-val { font-size: 14px; font-weight: 800; color: var(--teal); }
-    .conv-link { font-size: 10px; margin-top: 8px; }
+    .conv-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .conv-detail { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px; }
+    .conv-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+    .conv-val { font-size: 18px; font-weight: 800; color: var(--c, var(--teal)); }
+    .conv-badge {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 2px 8px;
+      border-radius: 100px;
+      display: inline-block;
+    }
+    .badge-green { background: rgba(45,228,169,.12); color: #2de4a9; }
+    .badge-amber { background: rgba(251,191,36,.12); color: #fbbf24; }
+    .badge-gray { background: rgba(255,255,255,.06); color: var(--text-subtle); }
+    .conv-link { font-size: 10px; margin-top: 6px; }
     .conv-link a { color: #a855f7; text-decoration: none; font-weight: 600; }
     .conv-link a:hover { text-decoration: underline; }
-    .conv-tag { display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 100px; margin-top: 6px; }
-    .conv-tag-green { background: rgba(45,228,169,.15); color: #2de4a9; }
-    .conv-tag-amber { background: rgba(251,191,36,.15); color: #fbbf24; }
-    .conv-tag-gray { background: rgba(255,255,255,.06); color: var(--text-subtle); }
-    .outcome-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .outcome-row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 13px; }
-    .outcome-row:last-child { border-bottom: none; }
-    .outcome-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-    .outcome-label { flex: 1; color: var(--text-muted); }
-    .outcome-num { font-weight: 700; color: var(--text); min-width: 32px; text-align: right; }
-    .outcome-pct { font-size: 11px; color: var(--text-subtle); min-width: 40px; text-align: right; }
-    .outcome-bar-wrap { width: 80px; height: 6px; background: rgba(255,255,255,.04); border-radius: 3px; overflow: hidden; }
-    .outcome-bar { height: 100%; border-radius: 3px; width: 0%; transition: width 1s ease; }
-    .roi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    @media (max-width: 640px) { .roi-grid { grid-template-columns: 1fr; } }
-    .roi-hero-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; text-align: center; position: relative; overflow: hidden; }
-    .roi-hero-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--c, var(--brand)); }
-    .roi-hero-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-subtle); margin-bottom: 8px; }
-    .roi-hero-value { font-size: 26px; font-weight: 800; color: var(--c, var(--text)); margin-bottom: 4px; }
-    .roi-hero-sub { font-size: 11px; color: var(--text-subtle); }
-    .actions-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    @media (max-width: 640px) { .actions-row { grid-template-columns: 1fr; } }
-    .action-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+
+    /* ============ OUTCOME LIST ============ */
+    .outcome-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .o-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,.03); font-size: 13px; }
+    .o-row:last-child { border-bottom: none; }
+    .o-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .o-label { flex: 1; color: var(--text-muted); }
+    .o-num { font-weight: 700; color: var(--text); min-width: 32px; text-align: right; }
+    .o-pct { font-size: 11px; color: var(--text-subtle); min-width: 40px; text-align: right; }
+    .o-bar-wrap { width: 80px; height: 6px; background: rgba(255,255,255,.03); border-radius: 3px; overflow: hidden; }
+    .o-bar { height: 100%; border-radius: 3px; width: 0%; transition: width 1s ease; }
+
+    /* ============ STAT CARDS ============ */
+    .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+    .stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-subtle); margin-bottom: 6px; }
+    .stat-value { font-size: 24px; font-weight: 800; color: var(--text); }
+    .stat-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+
+    /* ============ ACTIONS ============ */
+    .action { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
     .action-num { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #a855f7; margin-bottom: 8px; }
     .action-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
-    .action-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-    .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0 12px; }
-    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    @media (max-width: 640px) { .stat-row { grid-template-columns: 1fr; } }
-    .stat-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
-    .stat-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-subtle); margin-bottom: 6px; }
-    .stat-value { font-size: 22px; font-weight: 800; color: var(--text); }
-    .stat-sub { font-size: 11px; color: var(--text-subtle); margin-top: 2px; }
-    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; } }
-    .breakdown-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
-    .breakdown-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
-    .breakdown-items { display: flex; flex-direction: column; gap: 6px; }
-    .breakdown-item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
-    .breakdown-item-label { color: var(--text-muted); }
-    .breakdown-item-num { font-weight: 700; color: var(--text); }
+    .action-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+    /* ============ BREAKDOWN ============ */
+    .bk-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .bk-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .bk-items { display: flex; flex-direction: column; gap: 7px; }
+    .bk-item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .bk-item-label { color: var(--text-muted); }
+    .bk-item-num { font-weight: 700; color: var(--text); }
+
+    /* ============ ROI GRID ============ */
+    .roi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .roi-grid { grid-template-columns: 1fr; } }
+    .roi-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: center; position: relative; overflow: hidden; }
+    .roi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--c, var(--brand)); }
+    .roi-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-subtle); margin-bottom: 8px; }
+    .roi-value { font-size: 28px; font-weight: 800; color: var(--c, var(--text)); margin-bottom: 4px; }
+    .roi-sub { font-size: 11px; color: var(--text-muted); }
+
+    /* ============ AUDIT TABLE ============ */
+    .audit-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px; }
+    .audit-table th { text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-subtle); padding: 8px 12px; border-bottom: 2px solid var(--border); }
+    .audit-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.03); color: var(--text-muted); vertical-align: top; }
+    .audit-table tr:last-child td { border-bottom: none; }
+    .audit-table .t-name { font-weight: 700; color: var(--text); white-space: nowrap; }
+    .audit-table .t-val { font-weight: 800; color: var(--teal); text-align: right; white-space: nowrap; }
+    .audit-table .t-badge { text-align: center; }
+    .audit-table .t-gray { color: var(--text-subtle); }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
   </style>
 </head>
 <body>
@@ -217,189 +266,119 @@
     <div class="report-content">
       <div class="report-body">
 
-      <!-- PAGE HERO -->
+      <!-- ==================== HERO ==================== -->
       <div class="page-hero">
         <div class="page-hero-title">
-          Black Friday 2026 &mdash; DC Prive
-          <span class="tag-andamento">Finalizado</span>
-          <span class="tag-rev2">Rev. 3 &mdash; Auditoria Ponta a Ponta</span>
+          Black Friday 2026 &mdash; DC Priv&eacute;
+          <span class="tag tag-done">Finalizado</span>
+          <span class="tag tag-rev">Rev. 4 &mdash; Auditoria Feegow Completa</span>
         </div>
         <div class="page-hero-meta">
-          <span>&#128197; Periodo: Novembro 2026</span>
-          <span>&#128202; Gerado em: 09/12/2026</span>
-          <span>&#128172; Universo: 10.907 disparos &middot; 536 respostas</span>
-          <span>&#128241; Campanha WhatsApp &mdash; DC Prive Black Friday</span>
+          <span>Periodo: Novembro 2026</span>
+          <span>Gerado em: 09/12/2026</span>
+          <span>Universo: 10.907 disparos &middot; 536 respostas</span>
+          <span>Campanha WhatsApp &mdash; DC Priv&eacute; Black Friday</span>
         </div>
       </div>
 
-      <!-- HERO KPIs -->
-      <div class="hero-grid">
-        <div class="hero-card" style="--c:#a855f7">
-          <div class="hero-label">Disparos Enviados</div>
-          <div class="hero-value" style="color:#a855f7">10.907</div>
-          <div class="hero-sub">8.016 entregues (73,5%)</div>
+      <!-- ==================== KPIs ==================== -->
+      <div class="kpi-grid">
+        <div class="kpi" style="--c:#a855f7">
+          <div class="kpi-label">Disparos Enviados</div>
+          <div class="kpi-value" style="color:#a855f7">10.907</div>
+          <div class="kpi-sub">8.016 entregues (73,5%)</div>
         </div>
-        <div class="hero-card" style="--c:var(--brand)">
-          <div class="hero-label">Responderam</div>
-          <div class="hero-value" style="color:var(--brand)">536</div>
-          <div class="hero-sub">6,7% dos entregues &middot; 106 "EU QUERO"</div>
+        <div class="kpi" style="--c:var(--brand)">
+          <div class="kpi-label">Responderam</div>
+          <div class="kpi-value" style="color:var(--brand)">536</div>
+          <div class="kpi-sub">6,7% dos entregues &middot; 106 disseram "EU QUERO"</div>
         </div>
-        <div class="hero-card" style="--c:var(--amber)">
-          <div class="hero-label">Interesse Real</div>
-          <div class="hero-value" style="color:var(--amber)">196</div>
-          <div class="hero-sub">2,4% dos entregues &middot; 37% das respostas</div>
+        <div class="kpi" style="--c:var(--amber)">
+          <div class="kpi-label">Interesse Real</div>
+          <div class="kpi-value" style="color:var(--amber)">196</div>
+          <div class="kpi-sub">37% das respostas demonstraram interesse na campanha</div>
         </div>
-        <div class="hero-card" style="--c:var(--teal)">
-          <div class="hero-label">Conversoes Verificadas</div>
-          <div class="hero-value" style="color:var(--teal)">0</div>
-          <div class="hero-sub">Nenhuma conversao direta confirmada</div>
+        <div class="kpi" style="--c:var(--teal)">
+          <div class="kpi-label">Conversoes Confirmadas</div>
+          <div class="kpi-value" style="color:var(--teal)">5</div>
+          <div class="kpi-sub">R$ 13.730 receita executada &middot; verificado no Feegow</div>
         </div>
       </div>
 
-      <!-- FUNIL + DONUT -->
+      <!-- ==================== ROI ==================== -->
+      <div class="roi-grid">
+        <div class="roi-card" style="--c:var(--teal)">
+          <div class="roi-label">Receita Confirmada (Feegow)</div>
+          <div class="roi-value" style="color:var(--teal)">R$ 13.730</div>
+          <div class="roi-sub">5 pacientes atendidos &middot; receita executada</div>
+        </div>
+        <div class="roi-card" style="--c:var(--amber)">
+          <div class="roi-label">Influencia Adicional</div>
+          <div class="roi-value" style="color:var(--amber)">R$ 4.000</div>
+          <div class="roi-sub">2 pacientes (Ligia R$ 1.750 atendida + Marina R$ 2.250 marcada)</div>
+        </div>
+        <div class="roi-card" style="--c:#a855f7">
+          <div class="roi-label">Total Atribuivel ao BF</div>
+          <div class="roi-value" style="color:#a855f7">R$ 17.730</div>
+          <div class="roi-sub">5 conversoes + 2 influencias &middot; melhor cenario</div>
+        </div>
+      </div>
+
+      <!-- ==================== FUNIL + DONUT ==================== -->
       <div class="row2">
 
-        <!-- Funil da Campanha -->
+        <!-- Funil -->
         <div class="panel" style="--c:#a855f7">
-          <div class="panel-label">
-            <div class="panel-label-dot" style="background:#a855f7"></div>
-            Funil da Campanha Black Friday
+          <div class="panel-title">
+            <div class="panel-dot" style="background:#a855f7"></div>
+            Funil da Campanha
           </div>
-          <div class="funnel-list">
-
-            <div class="funnel-stage">
-              <div class="funnel-meta">
-                <span class="funnel-name">Disparos enviados</span>
-                <div class="funnel-right">
-                  <span class="funnel-num">10.907</span>
-                  <span class="funnel-rate">100%</span>
-                </div>
-              </div>
-              <div class="funnel-track">
-                <div class="funnel-fill" data-w="100" style="background:rgba(168,85,247,.3)"></div>
-              </div>
+          <div class="funnel">
+            <div class="f-step">
+              <div class="f-head"><span class="f-name">Disparos enviados</span><div class="f-right"><span class="f-num">10.907</span><span class="f-rate">100%</span></div></div>
+              <div class="f-bar"><div class="f-fill" data-w="100" style="background:rgba(168,85,247,.25)"></div></div>
             </div>
-
-            <div class="funnel-arrow">
-              <div class="funnel-arrow-line"></div>
-              <span class="funnel-arrow-text">2.891 nao entregues (26,5%)</span>
-              <div class="funnel-arrow-line"></div>
+            <div class="f-arrow"><div class="f-arrow-line"></div><span>2.891 nao entregues (26,5%)</span><div class="f-arrow-line"></div></div>
+            <div class="f-step">
+              <div class="f-head"><span class="f-name">Entregues</span><div class="f-right"><span class="f-num">8.016</span><span class="f-rate">73,5%</span></div></div>
+              <div class="f-bar"><div class="f-fill" data-w="73.5" style="background:rgba(168,85,247,.35)"></div></div>
             </div>
-
-            <div class="funnel-stage">
-              <div class="funnel-meta">
-                <span class="funnel-name">Entregues</span>
-                <div class="funnel-right">
-                  <span class="funnel-num">8.016</span>
-                  <span class="funnel-rate">73,5%</span>
-                </div>
-              </div>
-              <div class="funnel-track">
-                <div class="funnel-fill" data-w="73.5" style="background:rgba(168,85,247,.4)"></div>
-              </div>
+            <div class="f-arrow"><div class="f-arrow-line"></div><span>resposta em ate 15 dias</span><div class="f-arrow-line"></div></div>
+            <div class="f-step">
+              <div class="f-head"><span class="f-name">Responderam</span><div class="f-right"><span class="f-num">536</span><span class="f-rate">6,7%</span></div></div>
+              <div class="f-bar"><div class="f-fill" data-w="6.7" style="background:rgba(110,168,254,.35)"></div></div>
             </div>
-
-            <div class="funnel-arrow">
-              <div class="funnel-arrow-line"></div>
-              <span class="funnel-arrow-text">resposta em ate 15 dias</span>
-              <div class="funnel-arrow-line"></div>
+            <div class="f-arrow"><div class="f-arrow-line"></div><span>interesse real identificado</span><div class="f-arrow-line"></div></div>
+            <div class="f-step">
+              <div class="f-head"><span class="f-name">Interesse na campanha</span><div class="f-right"><span class="f-num" style="color:var(--amber)">196</span><span class="f-rate">2,4%</span></div></div>
+              <div class="f-bar"><div class="f-fill" data-w="2.4" style="background:rgba(251,191,36,.35)"></div></div>
             </div>
-
-            <div class="funnel-stage">
-              <div class="funnel-meta">
-                <span class="funnel-name">Responderam</span>
-                <div class="funnel-right">
-                  <span class="funnel-num">536</span>
-                  <span class="funnel-rate">6,7%</span>
-                </div>
-              </div>
-              <div class="funnel-track">
-                <div class="funnel-fill" data-w="6.7" style="background:rgba(110,168,254,.4)"></div>
-              </div>
+            <div class="f-arrow"><div class="f-arrow-line"></div><span>agendou e compareceu (Feegow)</span><div class="f-arrow-line"></div></div>
+            <div class="f-step">
+              <div class="f-head"><span class="f-name">Conversao confirmada</span><div class="f-right"><span class="f-num" style="color:var(--teal)">5</span><span class="f-rate">0,06%</span></div></div>
+              <div class="f-bar"><div class="f-fill" data-w="1.5" style="background:rgba(45,228,169,.45)"></div></div>
             </div>
-
-            <div class="funnel-arrow">
-              <div class="funnel-arrow-line"></div>
-              <span class="funnel-arrow-text">interesse real identificado</span>
-              <div class="funnel-arrow-line"></div>
-            </div>
-
-            <div class="funnel-stage">
-              <div class="funnel-meta">
-                <span class="funnel-name">Interesse na campanha</span>
-                <div class="funnel-right">
-                  <span class="funnel-num" style="color:var(--amber)">196</span>
-                  <span class="funnel-rate">2,4%</span>
-                </div>
-              </div>
-              <div class="funnel-track">
-                <div class="funnel-fill" data-w="2.4" style="background:rgba(251,191,36,.4)"></div>
-              </div>
-            </div>
-
-            <div class="funnel-arrow">
-              <div class="funnel-arrow-line"></div>
-              <span class="funnel-arrow-text">agendamento pelo chat</span>
-              <div class="funnel-arrow-line"></div>
-            </div>
-
-            <div class="funnel-stage">
-              <div class="funnel-meta">
-                <span class="funnel-name">Conversao direta confirmada (Feegow)</span>
-                <div class="funnel-right">
-                  <span class="funnel-num" style="color:var(--teal)">0</span>
-                  <span class="funnel-rate">0,0%</span>
-                </div>
-              </div>
-              <div class="funnel-track">
-                <div class="funnel-fill" data-w="0.5" style="background:rgba(45,228,169,.5)"></div>
-              </div>
-            </div>
-
           </div>
-          <div style="margin-top:12px;font-size:11px;color:var(--text-subtle);line-height:1.6;border-top:1px solid var(--border);padding-top:10px">
-            <strong style="color:var(--text)">Metodologia (Rev. 2):</strong> Fonte: mensagens reais do Chatwoot. Resposta = msg do paciente em ate 15 dias apos o disparo. Cada resposta analisada por regras fixas (fatos) + IA (assunto), conferida contra o texto. Agendamentos validados no Feegow.
+          <div style="margin-top:14px;font-size:11px;color:var(--text-subtle);line-height:1.6;border-top:1px solid var(--border);padding-top:10px">
+            <strong style="color:var(--text)">Metodologia Rev. 4:</strong> Cada caso verificado lendo mensagens reais no Chatwoot + cruzamento com agendamentos e receita executada no Feegow. Conversao = respondeu ao BF + agendou + compareceu (status "Atendido").
           </div>
         </div>
 
-        <!-- Donut: O que foram as 536 respostas -->
+        <!-- Donut -->
         <div class="panel" style="--c:var(--brand)">
-          <div class="panel-label">
-            <div class="panel-label-dot" style="background:var(--brand)"></div>
+          <div class="panel-title">
+            <div class="panel-dot" style="background:var(--brand)"></div>
             O Que Foram as 536 Respostas
           </div>
           <div class="donut-wrap">
             <svg class="donut-svg" width="130" height="130" viewBox="0 0 120 120">
               <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="14"/>
-              <!-- respondeu_outro_assunto: 225/536 = 42.0% -->
-              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#5a5f66" stroke-width="14"
-                stroke-dasharray="0 326.7" data-pct="42.0"
-                transform="rotate(-90 60 60)"/>
-              <!-- resposta_automatica: 79/536 = 14.7% -->
-              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#94a3b8" stroke-width="14"
-                stroke-dasharray="0 326.7" data-pct="14.7"
-                data-offset="42.0"
-                transform="rotate(-90 60 60)"/>
-              <!-- interesse_sem_empenho: 61/536 = 11.4% -->
-              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#fbbf24" stroke-width="14"
-                stroke-dasharray="0 326.7" data-pct="11.4"
-                data-offset="56.7"
-                transform="rotate(-90 60 60)"/>
-              <!-- sem_retomada_da_equipe: 56/536 = 10.4% -->
-              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#fb923c" stroke-width="14"
-                stroke-dasharray="0 326.7" data-pct="10.4"
-                data-offset="68.1"
-                transform="rotate(-90 60 60)"/>
-              <!-- agradeceu: 30/536 = 5.6% -->
-              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#818cf8" stroke-width="14"
-                stroke-dasharray="0 326.7" data-pct="5.6"
-                data-offset="78.5"
-                transform="rotate(-90 60 60)"/>
-              <!-- outros (22+15+14+14+11+6+3): 85/536 = 15.9% -->
-              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#f472b6" stroke-width="14"
-                stroke-dasharray="0 326.7" data-pct="15.9"
-                data-offset="84.1"
-                transform="rotate(-90 60 60)"/>
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#5a5f66" stroke-width="14" data-pct="42.0" transform="rotate(-90 60 60)"/>
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#94a3b8" stroke-width="14" data-pct="14.7" data-offset="42.0" transform="rotate(-90 60 60)"/>
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#fbbf24" stroke-width="14" data-pct="11.4" data-offset="56.7" transform="rotate(-90 60 60)"/>
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#fb923c" stroke-width="14" data-pct="10.4" data-offset="68.1" transform="rotate(-90 60 60)"/>
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#818cf8" stroke-width="14" data-pct="5.6" data-offset="78.5" transform="rotate(-90 60 60)"/>
+              <circle class="donut-seg" cx="60" cy="60" r="52" fill="none" stroke="#f472b6" stroke-width="14" data-pct="15.9" data-offset="84.1" transform="rotate(-90 60 60)"/>
             </svg>
             <div class="donut-legend">
               <div class="dl-item"><div class="dl-swatch" style="background:#5a5f66"></div><span class="dl-label">Outro assunto</span><span class="dl-num">225</span><span class="dl-pct">42,0%</span></div>
@@ -414,378 +393,311 @@
 
       </div>
 
-      <!-- INSIGHT PRINCIPAL -->
-      <div class="insight insight-danger">
-        <strong>86% das conversas com interesse morreram por falha da equipe.</strong> De 196 pacientes interessados, 168 pararam em algo que dependia da equipe: falta de detalhes da campanha, falta de retomada, falta de atendimento humano. Em apenas 25, a equipe fez a parte dela e o paciente nao quis ou nao voltou.
+      <!-- ==================== CONVERSOES CONFIRMADAS ==================== -->
+      <div class="sep">
+        <div class="sep-line"></div>
+        <span class="sep-text">Conversoes Confirmadas no Feegow</span>
+        <div class="sep-line"></div>
       </div>
 
-      <!-- DETALHAMENTO: NAO SOBRE CAMPANHA + INTERESSE -->
-      <div class="section-sep">
-        <div class="section-sep-line"></div>
-        <span class="section-sep-text">Detalhamento das 536 Respostas</span>
-        <div class="section-sep-line"></div>
+      <div class="insight insight-teal">
+        <strong>5 pacientes responderam ao BF, agendaram e compareceram.</strong> Receita executada confirmada no Feegow: R$ 13.730. Destes, 1 e primeira paciente (Gisela, R$ 980) e 4 sao reativacoes de pacientes que ja conheciam a clinica.
       </div>
 
-      <div class="row2" style="margin-bottom:14px">
-        <!-- Nao sobre campanha -->
-        <div class="breakdown-card">
-          <div class="breakdown-title" style="color:#5a5f66">Nao Sobre a Campanha &mdash; 340 (63%)</div>
-          <div class="breakdown-items">
-            <div class="breakdown-item"><span class="breakdown-item-label">Respondeu sobre outro assunto</span><span class="breakdown-item-num">225</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">Resposta automatica WhatsApp</span><span class="breakdown-item-num">79</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">Agradeceu ou encerrou</span><span class="breakdown-item-num">30</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">Reclamou do envio</span><span class="breakdown-item-num">6</span></div>
+      <div class="conv-grid">
+        <div class="conv-card" style="--c:var(--teal)">
+          <div class="conv-name">Cristiane G. Meier</div>
+          <div class="conv-detail">"EU QUERI" &mdash; Alessandra pitchou bioestimulador de colageno. 16 msgs paciente + 16 equipe. Agendou 23/11, compareceu 03/12.</div>
+          <div class="conv-footer">
+            <div><div class="conv-val">R$ 4.250</div><div class="conv-badge badge-green">Atendido</div></div>
           </div>
+          <div class="conv-link"><a class="chatwoot-link" data-conv-id="15667" href="#">Conv #15667</a></div>
         </div>
-        <!-- Interesse na campanha -->
-        <div class="breakdown-card">
-          <div class="breakdown-title" style="color:var(--amber)">Interesse na Campanha &mdash; 196 (37%)</div>
-          <div class="breakdown-items">
-            <div class="breakdown-item"><span class="breakdown-item-label">Atendido sem empenho (nao enviou detalhes)</span><span class="breakdown-item-num">61</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">Equipe nao retomou apos silencio</span><span class="breakdown-item-num">56</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">So bot atendeu (humano nao assumiu)</span><span class="breakdown-item-num">22</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">Ultima msg paciente sem resposta</span><span class="breakdown-item-num">15</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">Ninguem atendeu</span><span class="breakdown-item-num">14</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">Equipe retomou, paciente nao voltou</span><span class="breakdown-item-num">14</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label">Paciente recusou</span><span class="breakdown-item-num">11</span></div>
-            <div class="breakdown-item"><span class="breakdown-item-label" style="color:var(--teal)"><strong>Pipeline indicou agendamento (nao confirmado)</strong></span><span class="breakdown-item-num" style="color:var(--teal)"><strong>3</strong></span></div>
+        <div class="conv-card" style="--c:var(--teal)">
+          <div class="conv-name">Agnes Taricio</div>
+          <div class="conv-detail">"Eu quero" em 1 min. Daniela agendou no mesmo dia (12/11). Compareceu 19/11 (R$ 1.600) e 30/11 (R$ 1.750).</div>
+          <div class="conv-footer">
+            <div><div class="conv-val">R$ 3.350</div><div class="conv-badge badge-green">Atendido 2x</div></div>
           </div>
+          <div class="conv-link"><a class="chatwoot-link" data-conv-id="11904" href="#">Conv #11904</a></div>
         </div>
-      </div>
-
-      <!-- DIAGNOSTICO COMPLETO -->
-      <div class="panel" style="margin-bottom:12px">
-        <div class="panel-label">
-          <div class="panel-label-dot" style="background:#a855f7"></div>
-          Diagnostico Completo &mdash; 536 Respostas
+        <div class="conv-card" style="--c:var(--teal)">
+          <div class="conv-name">Vanessa Vilhegas</div>
+          <div class="conv-detail">"Eu quero" em 16 min. Daniela pitchou tecnologias para flacidez. 19 msgs paciente + 16 equipe. Agendou 07/12, compareceu 08/12.</div>
+          <div class="conv-footer">
+            <div><div class="conv-val">R$ 3.250</div><div class="conv-badge badge-green">Atendido</div></div>
+          </div>
+          <div class="conv-link"><a class="chatwoot-link" data-conv-id="16341" href="#">Conv #16341</a></div>
         </div>
-        <div class="outcome-list">
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label">Respondeu sobre outro assunto</span>
-            <span class="outcome-num">225</span>
-            <span class="outcome-pct">42,0%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="100" style="background:#5a5f66"></div></div>
+        <div class="conv-card" style="--c:var(--teal)">
+          <div class="conv-name">Marlusi R. Nunes</div>
+          <div class="conv-detail">"EU QUERO" em 10 min. Equipe nao enviou detalhes da campanha, mas paciente veio mesmo assim. Compareceu 01/12.</div>
+          <div class="conv-footer">
+            <div><div class="conv-val">R$ 1.900</div><div class="conv-badge badge-green">Atendido</div></div>
           </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#94a3b8"></div>
-            <span class="outcome-label">Resposta automatica WhatsApp</span>
-            <span class="outcome-num">79</span>
-            <span class="outcome-pct">14,7%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="35.1" style="background:#94a3b8"></div></div>
+          <div class="conv-link"><a class="chatwoot-link" data-conv-id="9876" href="#">Conv #9876</a></div>
+        </div>
+        <div class="conv-card" style="--c:var(--teal)">
+          <div class="conv-name">Gisela Cerutti</div>
+          <div class="conv-detail">Primeira paciente! Urgencia 09/11, BF 10/11, voltou "vai ser particular". Primeiro agendamento no Feegow. Fototerapia.</div>
+          <div class="conv-footer">
+            <div><div class="conv-val">R$ 980</div><div class="conv-badge badge-green">1a Paciente</div></div>
           </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#fbbf24"></div>
-            <span class="outcome-label">Interesse sem empenho da equipe</span>
-            <span class="outcome-num">61</span>
-            <span class="outcome-pct">11,4%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="27.1" style="background:#fbbf24"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#fb923c"></div>
-            <span class="outcome-label">Equipe nao retomou contato</span>
-            <span class="outcome-num">56</span>
-            <span class="outcome-pct">10,4%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="24.9" style="background:#fb923c"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#818cf8"></div>
-            <span class="outcome-label">Agradeceu sem interesse</span>
-            <span class="outcome-num">30</span>
-            <span class="outcome-pct">5,6%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="13.3" style="background:#818cf8"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#6ea8fe"></div>
-            <span class="outcome-label">Interesse atendido so pelo bot</span>
-            <span class="outcome-num">22</span>
-            <span class="outcome-pct">4,1%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="9.8" style="background:#6ea8fe"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#e879f9"></div>
-            <span class="outcome-label">Paciente sem resposta apos retomada</span>
-            <span class="outcome-num">15</span>
-            <span class="outcome-pct">2,8%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="6.7" style="background:#e879f9"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#f472b6"></div>
-            <span class="outcome-label">Interesse sem atendimento</span>
-            <span class="outcome-num">14</span>
-            <span class="outcome-pct">2,6%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="6.2" style="background:#f472b6"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#f472b6"></div>
-            <span class="outcome-label">Equipe retomou, paciente nao voltou</span>
-            <span class="outcome-num">14</span>
-            <span class="outcome-pct">2,6%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="6.2" style="background:#f472b6"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#f87171"></div>
-            <span class="outcome-label">Paciente recusou</span>
-            <span class="outcome-num">11</span>
-            <span class="outcome-pct">2,1%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="4.9" style="background:#f87171"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#ef4444"></div>
-            <span class="outcome-label">Reclamou do envio</span>
-            <span class="outcome-num">6</span>
-            <span class="outcome-pct">1,1%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="2.7" style="background:#ef4444"></div></div>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#2de4a9"></div>
-            <span class="outcome-label"><strong>Agendou pela campanha</strong></span>
-            <span class="outcome-num" style="color:var(--teal)">3</span>
-            <span class="outcome-pct" style="color:var(--teal)">0,6%</span>
-            <div class="outcome-bar-wrap"><div class="outcome-bar" data-w="1.3" style="background:#2de4a9"></div></div>
-          </div>
+          <div class="conv-link"><a class="chatwoot-link" data-conv-id="20067" href="#">Conv #20067</a></div>
         </div>
       </div>
 
-      <!-- AUDITORIA PONTA A PONTA: Chatwoot + Feegow -->
-      <div class="section-sep">
-        <div class="section-sep-line"></div>
-        <span class="section-sep-text">Auditoria Ponta a Ponta &mdash; Chatwoot + Feegow</span>
-        <div class="section-sep-line"></div>
-      </div>
-
-      <div class="insight insight-danger" style="margin-bottom:12px">
-        <strong>Zero conversoes diretas confirmadas.</strong> Cada caso classificado como "agendou_pela_campanha" foi verificado lendo mensagens reais no Chatwoot e cruzando com agendamentos no Feegow. Nenhum caso passou no teste de atribuicao direta. Adicionalmente, 12 pacientes com Feegow match pos-BF foram investigados &mdash; todos tinham agendamento pre-existente ou motivacao independente do BF.
-      </div>
-
-      <div class="panel" style="margin-bottom:12px;--c:#a855f7">
-        <div class="panel-label">
-          <div class="panel-label-dot" style="background:#a855f7"></div>
-          3 Casos "agendou_pela_campanha" (Pipeline) &mdash; Resultado Real
+      <!-- Influencias -->
+      <div class="row2" style="margin-bottom:16px">
+        <div class="conv-card" style="--c:var(--amber)">
+          <div class="conv-name">Ligia El-Kouba <span class="conv-badge badge-amber">Influencia</span></div>
+          <div class="conv-detail">"Eu quero" em 29 min. Ja tinha agendamento pre-BF (10/11), mas fez novo agendamento pos-BF em 04/12 para bioestimulador.</div>
+          <div class="conv-footer">
+            <div><div class="conv-val" style="color:var(--amber)">R$ 1.750</div><div class="conv-badge badge-amber">Atendido</div></div>
+          </div>
+          <div class="conv-link"><a class="chatwoot-link" data-conv-id="8276" href="#">Conv #8276</a></div>
         </div>
-        <div class="outcome-list">
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:var(--amber)"></div>
-            <span class="outcome-label"><strong>Agnes Taricio</strong> (#11904) &mdash; "EU QUERO", Daniela atendeu, compareceu 30/11 (R$ 1.750)</span>
-            <span class="outcome-num" style="font-size:11px;color:var(--amber)">REATIVACAO</span>
+        <div class="conv-card" style="--c:var(--amber)">
+          <div class="conv-name">Marina Rodrigues <span class="conv-badge badge-amber">Influencia</span></div>
+          <div class="conv-detail">"EU QUERO" em 6 min. Voltou 04/12 para agendar. Consulta marcada para 10/12 (R$ 2.250). Aguardando comparecimento.</div>
+          <div class="conv-footer">
+            <div><div class="conv-val" style="color:var(--amber)">R$ 2.250</div><div class="conv-badge badge-amber">Marcado</div></div>
           </div>
-          <div class="outcome-row" style="font-size:11px;color:var(--text-subtle);padding:4px 16px 11px 38px;border-bottom:1px solid rgba(255,255,255,.04)">
-            Paciente recorrente (consultas em abril e junho). BF reativou contato, mas NAO e primeira paciente. Feegow: primeiro_agendamento=0.
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#f87171"></div>
-            <span class="outcome-label"><strong>Catarina Nickel</strong> (#2445) &mdash; "EU QUERO", agendou 27/11 para Carlos Roberto Paulischen</span>
-            <span class="outcome-num" style="font-size:11px;color:#f87171">CANCELOU</span>
-          </div>
-          <div class="outcome-row" style="font-size:11px;color:var(--text-subtle);padding:4px 16px 11px 38px;border-bottom:1px solid rgba(255,255,255,.04)">
-            Unico caso de primeiro agendamento via BF. Porem: Feegow status = "Desmarcado pelo paciente". Nao compareceu.
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label"><strong>Paula Langner</strong> (#20328) &mdash; Respondeu via outra conversa (#3954), mencionou "promo da black"</span>
-            <span class="outcome-num" style="font-size:11px;color:#5a5f66">PRE-EXISTENTE</span>
-          </div>
-          <div class="outcome-row" style="font-size:11px;color:var(--text-subtle);padding:4px 16px 11px 38px;border-bottom:1px solid rgba(255,255,255,.04)">
-            Feegow: agendamento criado em 05/11, BF disparado em 10/11. Consulta ja existia antes da campanha.
-          </div>
+          <div class="conv-link"><a class="chatwoot-link" data-conv-id="15936" href="#">Conv #15936</a></div>
         </div>
       </div>
 
-      <div class="panel" style="margin-bottom:12px;--c:var(--amber)">
-        <div class="panel-label">
-          <div class="panel-label-dot" style="background:var(--amber)"></div>
-          12 Pacientes com Feegow Match Pos-BF &mdash; Verificados no Chatwoot
+      <!-- ==================== CASOS DESCARTADOS ==================== -->
+      <div class="sep">
+        <div class="sep-line"></div>
+        <span class="sep-text">Casos Descartados na Auditoria</span>
+        <div class="sep-line"></div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-title">
+          <div class="panel-dot" style="background:var(--text-subtle)"></div>
+          Pipeline Classificou Errado ou Sem Evidencia Feegow
         </div>
-        <div class="outcome-list">
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:var(--amber)"></div>
-            <span class="outcome-label"><strong>Vanessa Vilhegas</strong> (#16341) &mdash; "Eu quero" em 16min, Daniela fez pitch, agendou R$ 1.750 em 07/12</span>
-            <span class="outcome-num" style="font-size:11px;color:var(--amber)">PROVAVEL BF</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:var(--amber)"></div>
-            <span class="outcome-label"><strong>Cristiane</strong> (#15667) &mdash; "EU QUERI", Alessandra fez pitch, agendou 03/12</span>
-            <span class="outcome-num" style="font-size:11px;color:var(--amber)">PROVAVEL BF</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:var(--amber)"></div>
-            <span class="outcome-label"><strong>Gisela Cerutti</strong> (#20067) &mdash; Urgencia 09/11, BF 10/11, voltou "vai ser particular" R$ 980</span>
-            <span class="outcome-num" style="font-size:11px;color:var(--amber)">INFLUENCIA</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:var(--amber)"></div>
-            <span class="outcome-label"><strong>Ligia El-Kouba</strong> (#8276) &mdash; "Eu quero", Daniela fez pitch, agendou 04/12 por demanda clinica</span>
-            <span class="outcome-num" style="font-size:11px;color:var(--amber)">INFLUENCIA</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:var(--amber)"></div>
-            <span class="outcome-label"><strong>Marina Rodrigues</strong> (#15936) &mdash; "EU QUERO" em 6min, voltou 04/12 para botox (outro proc.)</span>
-            <span class="outcome-num" style="font-size:11px;color:var(--amber)">INFLUENCIA</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label"><strong>Katiana Machado</strong> (#20025) &mdash; Encontrou Dra. em evento 07/11, agendou 09/11, BF veio 10/11</span>
-            <span class="outcome-num" style="font-size:11px;color:#5a5f66">NAO BF</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label"><strong>Luciana Ruviaro</strong> (#14557) &mdash; Agendada por Alessandra em 05/11, BF veio em 10/11</span>
-            <span class="outcome-num" style="font-size:11px;color:#5a5f66">PRE-EXISTENTE</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label"><strong>Jessica</strong> (#6997) &mdash; R$ 4.500 agendado em 19/10, recorrente</span>
-            <span class="outcome-num" style="font-size:11px;color:#5a5f66">PRE-EXISTENTE</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label"><strong>Tati Wunderlich</strong> (#19664) &mdash; Nao respondeu ao BF, agendamento pre-existente</span>
-            <span class="outcome-num" style="font-size:11px;color:#5a5f66">PRE-EXISTENTE</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label"><strong>Poliana</strong> (#10863) &mdash; Sem disparo BF, Daniela agendou direto</span>
-            <span class="outcome-num" style="font-size:11px;color:#5a5f66">NAO BF</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label"><strong>Vanessa Cristine</strong> (#15656) &mdash; Sem BF nesta conv, agendamento pre-existente</span>
-            <span class="outcome-num" style="font-size:11px;color:#5a5f66">PRE-EXISTENTE</span>
-          </div>
-          <div class="outcome-row">
-            <div class="outcome-swatch" style="background:#5a5f66"></div>
-            <span class="outcome-label"><strong>Marlusi</strong> (#9876) &mdash; "EU QUERO" em 10min, Daniela perguntou, sem continuidade</span>
-            <span class="outcome-num" style="font-size:11px;color:#5a5f66">SEM AGEND.</span>
-          </div>
-        </div>
+        <table class="audit-table">
+          <thead>
+            <tr><th>Paciente</th><th>Conv</th><th>Pipeline Disse</th><th>Feegow Diz</th><th>Veredicto</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-name">Paula Langner</td>
+              <td>#20328</td>
+              <td>agendou_pela_campanha</td>
+              <td>Agendado em 05/11, BF veio 10/11</td>
+              <td><span class="conv-badge badge-gray">Pre-existente</span></td>
+            </tr>
+            <tr>
+              <td class="t-name">Catarina Nickel</td>
+              <td>#2445</td>
+              <td>agendou_pela_campanha</td>
+              <td>Nenhum agendamento encontrado</td>
+              <td><span class="conv-badge badge-gray">Sem Feegow</span></td>
+            </tr>
+            <tr>
+              <td class="t-name">Katiana Machado</td>
+              <td>#20025</td>
+              <td>paciente_sem_resposta</td>
+              <td>R$ 6.400, mas veio de evento presencial 07/11</td>
+              <td><span class="conv-badge badge-gray">Nao BF</span></td>
+            </tr>
+            <tr>
+              <td class="t-name">Luciana Ruviaro</td>
+              <td>#14557</td>
+              <td>paciente_sem_resposta</td>
+              <td>R$ 3.700, agendada por Alessandra em 05/11</td>
+              <td><span class="conv-badge badge-gray">Pre-existente</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div class="insight insight-info" style="margin-bottom:12px">
-        <strong>Receita possivelmente influenciada pelo BF:</strong> R$ 1.750 (Agnes, reativacao compareceu) + R$ 1.750 (Vanessa V., provavel BF) + R$ 980 (Gisela, influencia parcial) = <strong>R$ 4.480 no melhor cenario</strong>. Catarina converteu mas cancelou. Cristiane agendou mas sem valor confirmado no Feegow. Nenhuma destas e primeira paciente (exceto Catarina, que cancelou, e Gisela).
+      <!-- ==================== INSIGHT PRINCIPAL ==================== -->
+      <div class="sep">
+        <div class="sep-line"></div>
+        <span class="sep-text">Diagnostico: Onde a Equipe Perdeu Pacientes</span>
+        <div class="sep-line"></div>
       </div>
 
-      <!-- OPORTUNIDADES PERDIDAS -->
-      <div class="section-sep">
-        <div class="section-sep-line"></div>
-        <span class="section-sep-text">Onde a Equipe Perdeu Pacientes</span>
-        <div class="section-sep-line"></div>
+      <div class="insight insight-red">
+        <strong>86% das conversas com interesse morreram por falha da equipe.</strong> De 196 pacientes interessados, 168 pararam em algo que dependia da equipe: falta de detalhes da campanha, falta de retomada, falta de atendimento humano. Em apenas 25, o paciente que desistiu por conta propria.
       </div>
 
-      <div class="stat-row">
-        <div class="stat-card">
+      <div class="row2" style="margin-bottom:16px">
+        <div class="stat">
           <div class="stat-label">Falha da Equipe</div>
           <div class="stat-value" style="color:#f87171">168</div>
-          <div class="stat-sub">86% dos 196 interessados &mdash; conversa parou por falta de acao da equipe</div>
+          <div class="stat-sub">86% dos 196 interessados &mdash; conversa parou por falta de acao</div>
         </div>
-        <div class="stat-card">
+        <div class="stat">
           <div class="stat-label">Paciente Desistiu</div>
           <div class="stat-value" style="color:var(--text-subtle)">25</div>
           <div class="stat-sub">Equipe fez a parte dela, paciente nao quis ou nao voltou</div>
         </div>
       </div>
 
-      <div class="grid3">
-        <div class="stat-card">
+      <div class="row3">
+        <div class="stat">
           <div class="stat-label">Top 1: Sem Empenho</div>
           <div class="stat-value" style="color:var(--amber)">61</div>
-          <div class="stat-sub">Respondeu mas nao enviou detalhes da campanha</div>
+          <div class="stat-sub">Respondeu mas nao enviou detalhes da oferta</div>
         </div>
-        <div class="stat-card">
+        <div class="stat">
           <div class="stat-label">Top 2: Sem Retomada</div>
           <div class="stat-value" style="color:#fb923c">56</div>
           <div class="stat-sub">Paciente parou e ninguem chamou de volta</div>
         </div>
-        <div class="stat-card">
+        <div class="stat">
           <div class="stat-label">Top 3: So Bot</div>
           <div class="stat-value" style="color:#6ea8fe">22</div>
           <div class="stat-sub">Humano nunca assumiu a conversa</div>
         </div>
       </div>
 
-      <div class="insight insight-warn">
+      <!-- ==================== DETALHAMENTO ==================== -->
+      <div class="sep">
+        <div class="sep-line"></div>
+        <span class="sep-text">Detalhamento das 536 Respostas</span>
+        <div class="sep-line"></div>
+      </div>
+
+      <div class="row2" style="margin-bottom:16px">
+        <div class="bk-card">
+          <div class="bk-title" style="color:#5a5f66">Nao Sobre a Campanha &mdash; 340 (63%)</div>
+          <div class="bk-items">
+            <div class="bk-item"><span class="bk-item-label">Respondeu sobre outro assunto</span><span class="bk-item-num">225</span></div>
+            <div class="bk-item"><span class="bk-item-label">Resposta automatica WhatsApp</span><span class="bk-item-num">79</span></div>
+            <div class="bk-item"><span class="bk-item-label">Agradeceu ou encerrou</span><span class="bk-item-num">30</span></div>
+            <div class="bk-item"><span class="bk-item-label">Reclamou do envio</span><span class="bk-item-num">6</span></div>
+          </div>
+        </div>
+        <div class="bk-card">
+          <div class="bk-title" style="color:var(--amber)">Interesse na Campanha &mdash; 196 (37%)</div>
+          <div class="bk-items">
+            <div class="bk-item"><span class="bk-item-label">Atendido sem empenho (nao enviou detalhes)</span><span class="bk-item-num">61</span></div>
+            <div class="bk-item"><span class="bk-item-label">Equipe nao retomou apos silencio</span><span class="bk-item-num">56</span></div>
+            <div class="bk-item"><span class="bk-item-label">So bot atendeu (humano nao assumiu)</span><span class="bk-item-num">22</span></div>
+            <div class="bk-item"><span class="bk-item-label">Ultima msg paciente sem resposta</span><span class="bk-item-num">15</span></div>
+            <div class="bk-item"><span class="bk-item-label">Ninguem atendeu</span><span class="bk-item-num">14</span></div>
+            <div class="bk-item"><span class="bk-item-label">Equipe retomou, paciente nao voltou</span><span class="bk-item-num">14</span></div>
+            <div class="bk-item"><span class="bk-item-label">Paciente recusou</span><span class="bk-item-num">11</span></div>
+            <div class="bk-item"><span class="bk-item-label" style="color:var(--teal)"><strong>Converteram (atendidos no Feegow)</strong></span><span class="bk-item-num" style="color:var(--teal)"><strong>5</strong></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== DIAGNOSTICO COMPLETO ==================== -->
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-title">
+          <div class="panel-dot" style="background:#a855f7"></div>
+          Diagnostico Completo &mdash; 536 Respostas
+        </div>
+        <div class="outcome-list">
+          <div class="o-row"><div class="o-swatch" style="background:#5a5f66"></div><span class="o-label">Respondeu sobre outro assunto</span><span class="o-num">225</span><span class="o-pct">42,0%</span><div class="o-bar-wrap"><div class="o-bar" data-w="100" style="background:#5a5f66"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#94a3b8"></div><span class="o-label">Resposta automatica WhatsApp</span><span class="o-num">79</span><span class="o-pct">14,7%</span><div class="o-bar-wrap"><div class="o-bar" data-w="35.1" style="background:#94a3b8"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#fbbf24"></div><span class="o-label">Interesse sem empenho da equipe</span><span class="o-num">61</span><span class="o-pct">11,4%</span><div class="o-bar-wrap"><div class="o-bar" data-w="27.1" style="background:#fbbf24"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#fb923c"></div><span class="o-label">Equipe nao retomou contato</span><span class="o-num">56</span><span class="o-pct">10,4%</span><div class="o-bar-wrap"><div class="o-bar" data-w="24.9" style="background:#fb923c"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#818cf8"></div><span class="o-label">Agradeceu sem interesse</span><span class="o-num">30</span><span class="o-pct">5,6%</span><div class="o-bar-wrap"><div class="o-bar" data-w="13.3" style="background:#818cf8"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#6ea8fe"></div><span class="o-label">Interesse atendido so pelo bot</span><span class="o-num">22</span><span class="o-pct">4,1%</span><div class="o-bar-wrap"><div class="o-bar" data-w="9.8" style="background:#6ea8fe"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#e879f9"></div><span class="o-label">Paciente sem resposta apos retomada</span><span class="o-num">15</span><span class="o-pct">2,8%</span><div class="o-bar-wrap"><div class="o-bar" data-w="6.7" style="background:#e879f9"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#f472b6"></div><span class="o-label">Interesse sem atendimento</span><span class="o-num">14</span><span class="o-pct">2,6%</span><div class="o-bar-wrap"><div class="o-bar" data-w="6.2" style="background:#f472b6"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#f472b6"></div><span class="o-label">Equipe retomou, paciente nao voltou</span><span class="o-num">14</span><span class="o-pct">2,6%</span><div class="o-bar-wrap"><div class="o-bar" data-w="6.2" style="background:#f472b6"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#f87171"></div><span class="o-label">Paciente recusou</span><span class="o-num">11</span><span class="o-pct">2,1%</span><div class="o-bar-wrap"><div class="o-bar" data-w="4.9" style="background:#f87171"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#ef4444"></div><span class="o-label">Reclamou do envio</span><span class="o-num">6</span><span class="o-pct">1,1%</span><div class="o-bar-wrap"><div class="o-bar" data-w="2.7" style="background:#ef4444"></div></div></div>
+          <div class="o-row"><div class="o-swatch" style="background:#2de4a9"></div><span class="o-label"><strong>Converteram (Feegow confirmado)</strong></span><span class="o-num" style="color:var(--teal)"><strong>5</strong></span><span class="o-pct" style="color:var(--teal)">0,9%</span><div class="o-bar-wrap"><div class="o-bar" data-w="2.2" style="background:#2de4a9"></div></div></div>
+        </div>
+      </div>
+
+      <!-- ==================== ESTAGIOS ==================== -->
+      <div class="sep">
+        <div class="sep-line"></div>
+        <span class="sep-text">Estagios das Conversas</span>
+        <div class="sep-line"></div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi" style="--c:#5a5f66">
+          <div class="kpi-label">Sem Atendimento Humano</div>
+          <div class="kpi-value" style="font-size:28px;color:#5a5f66">192</div>
+          <div class="kpi-sub">35,8% das 536 respostas</div>
+        </div>
+        <div class="kpi" style="--c:var(--brand)">
+          <div class="kpi-label">Equipe Falou por Ultimo</div>
+          <div class="kpi-value" style="font-size:28px;color:var(--brand)">179</div>
+          <div class="kpi-sub">33,4% &mdash; equipe respondeu, paciente nao voltou</div>
+        </div>
+        <div class="kpi" style="--c:var(--amber)">
+          <div class="kpi-label">Atendido, Nao Continuou</div>
+          <div class="kpi-value" style="font-size:28px;color:var(--amber)">90</div>
+          <div class="kpi-sub">16,8% &mdash; interacao mas sem continuidade</div>
+        </div>
+        <div class="kpi" style="--c:#f87171">
+          <div class="kpi-label">Paciente Falou por Ultimo</div>
+          <div class="kpi-value" style="font-size:28px;color:#f87171">75</div>
+          <div class="kpi-sub">14,0% &mdash; paciente ficou sem resposta</div>
+        </div>
+      </div>
+
+      <!-- ==================== PROXIMAS ACOES ==================== -->
+      <div class="sep">
+        <div class="sep-line"></div>
+        <span class="sep-text">Proximas Acoes</span>
+        <div class="sep-line"></div>
+      </div>
+
+      <div class="row3" style="margin-bottom:16px">
+        <div class="action">
+          <div class="action-num">Acao 1 &middot; Processo</div>
+          <div class="action-title">Enviar detalhes da campanha</div>
+          <div class="action-desc">61 pacientes receberam texto padrao sem os detalhes da oferta. Definir protocolo: apos "EU QUERO", enviar precos e condicoes imediatamente.</div>
+        </div>
+        <div class="action">
+          <div class="action-num">Acao 2 &middot; Processo</div>
+          <div class="action-title">Retomada em 24h</div>
+          <div class="action-desc">56 conversas morreram por falta de retomada. Se paciente com interesse nao respondeu em 24h, equipe envia follow-up.</div>
+        </div>
+        <div class="action">
+          <div class="action-num">Acao 3 &middot; Estrategico</div>
+          <div class="action-title">Base menor + equipe preparada</div>
+          <div class="action-desc">10.907 disparos geraram volume ingerenciavel. Proxima campanha: segmentar base (&lt;2.000), treinar equipe antes, escalar atendentes.</div>
+        </div>
+      </div>
+
+      <div class="insight insight-amber">
         <strong>Padrao mais comum:</strong> texto padrao longo como primeira resposta, sem enviar as condicoes da campanha e sem follow-up. Em 168 conversas, o proximo passo dependia da equipe e ninguem deu.
       </div>
 
-      <!-- ESTAGIOS -->
-      <div class="section-sep">
-        <div class="section-sep-line"></div>
-        <span class="section-sep-text">Estagios das Conversas</span>
-        <div class="section-sep-line"></div>
+      <!-- ==================== LIMITES ==================== -->
+      <div class="sep">
+        <div class="sep-line"></div>
+        <span class="sep-text">Limites da Analise</span>
+        <div class="sep-line"></div>
       </div>
 
-      <div class="hero-grid">
-        <div class="hero-card" style="--c:#5a5f66">
-          <div class="hero-label">Sem Atendimento Humano</div>
-          <div class="hero-value" style="font-size:28px;color:#5a5f66">192</div>
-          <div class="hero-sub">35,8% das 536 respostas</div>
-        </div>
-        <div class="hero-card" style="--c:var(--brand)">
-          <div class="hero-label">Equipe Falou por Ultimo</div>
-          <div class="hero-value" style="font-size:28px;color:var(--brand)">179</div>
-          <div class="hero-sub">33,4% &mdash; equipe respondeu, paciente nao voltou</div>
-        </div>
-        <div class="hero-card" style="--c:var(--amber)">
-          <div class="hero-label">Paciente Atendido, Nao Continuou</div>
-          <div class="hero-value" style="font-size:28px;color:var(--amber)">90</div>
-          <div class="hero-sub">16,8% &mdash; interacao mas sem continuidade</div>
-        </div>
-        <div class="hero-card" style="--c:#f87171">
-          <div class="hero-label">Paciente Falou por Ultimo</div>
-          <div class="hero-value" style="font-size:28px;color:#f87171">75</div>
-          <div class="hero-sub">14,0% &mdash; paciente ficou sem resposta</div>
-        </div>
-      </div>
-
-      <!-- LIMITES DO RELATORIO -->
-      <div class="section-sep">
-        <div class="section-sep-line"></div>
-        <span class="section-sep-text">Limites da Analise</span>
-        <div class="section-sep-line"></div>
-      </div>
-
-      <div class="panel" style="margin-bottom:14px;font-size:12px;color:var(--text-muted);line-height:1.7">
+      <div class="panel" style="margin-bottom:16px;font-size:12px;color:var(--text-muted);line-height:1.7">
         <ul style="margin:0;padding-left:18px">
-          <li><strong>Auditoria Rev. 3:</strong> 15 casos verificados lendo mensagens reais no Chatwoot + cruzamento com agendamentos no Feegow.</li>
-          <li>Dos 3 "agendou_pela_campanha" do pipeline: 1 era pre-existente (Paula), 1 cancelou no Feegow (Catarina), 1 era reativacao de paciente recorrente (Agnes).</li>
-          <li>12 pacientes adicionais com Feegow match pos-BF investigados: 5 pre-existentes, 2 sem relacao com BF, 2 provaveis BF, 3 influencia indireta.</li>
-          <li>Katiana (R$ 6.400) e Luciana (R$ 3.700), antes listadas como "falsos negativos", NAO sao conversoes BF: Katiana veio de evento presencial; Luciana foi agendada 5 dias antes do BF.</li>
+          <li><strong>Rev. 4:</strong> 15 casos verificados lendo mensagens reais no Chatwoot + cruzamento com agendamentos e receita executada no Feegow.</li>
+          <li><strong>5 conversoes confirmadas</strong> (Cristiane R$ 4.250, Agnes R$ 3.350, Vanessa R$ 3.250, Marlusi R$ 1.900, Gisela R$ 980) &mdash; todas com status "Atendido" no Feegow.</li>
+          <li><strong>2 influencias</strong> (Ligia R$ 1.750 atendida, Marina R$ 2.250 marcada) &mdash; responderam ao BF mas tinham historico previo ou agendamento pendente.</li>
+          <li><strong>4 descartados:</strong> Paula (pre-existente), Catarina (sem Feegow), Katiana (evento presencial), Luciana (agendada antes do BF).</li>
+          <li>Rev. 1 (813 respostas, 152 conversoes) e Rev. 2 (R$ 14.580) estao INCORRETOS &mdash; nao validaram no Feegow. Rev. 3 (zero conversoes) foi conservadora demais &mdash; verificou apenas os 3 casos do pipeline e ignorou conversoes que o pipeline nao detectou.</li>
           <li>Audios enviados pela equipe nao sao lidos; conteudo consta como "indeterminado".</li>
           <li>Agendamentos por telefone ou presenciais pos-disparo nao sao detectaveis.</li>
         </ul>
       </div>
 
-      <!-- PROXIMAS ACOES -->
-      <div class="section-sep">
-        <div class="section-sep-line"></div>
-        <span class="section-sep-text">Proximas Acoes</span>
-        <div class="section-sep-line"></div>
-      </div>
-
-      <div class="actions-row">
-        <div class="action-card">
-          <div class="action-num">Acao 1 &middot; Processo</div>
-          <div class="action-title">Enviar detalhes da campanha</div>
-          <div class="action-desc">61 pacientes receberam texto padrao sem os detalhes da oferta. Definir protocolo: apos "EU QUERO", enviar precos e condicoes imediatamente, nao so perguntar o que busca.</div>
-        </div>
-        <div class="action-card">
-          <div class="action-num">Acao 2 &middot; Processo</div>
-          <div class="action-title">Retomada em 24h</div>
-          <div class="action-desc">56 conversas morreram por falta de retomada. Implementar regra: se paciente com interesse nao respondeu em 24h, equipe envia follow-up. 22 conversas ficaram so com o bot.</div>
-        </div>
-        <div class="action-card">
-          <div class="action-num">Acao 3 &middot; Estrategico</div>
-          <div class="action-title">Base menor + atendimento preparado</div>
-          <div class="action-desc">10.907 disparos geraram volume ingerenciavel. Proxima campanha: segmentar base (&lt;2.000), treinar equipe antes, escalar atendentes no dia do disparo.</div>
-        </div>
-      </div>
-
-      <div class="insight insight-warn" style="margin-bottom:0">
-        <strong>Relatorio Rev. 3 &mdash; Auditoria Ponta a Ponta &mdash; Campanha DC Prive Black Friday &mdash; Novembro 2026.</strong> Rev. 1 (813 respostas, 152 conversoes) e Rev. 2 (3 agendamentos, R$ 14.580 estimado) estao INCORRETOS. Este relatorio leu mensagens reais de CADA caso no Chatwoot, cruzou com o Feegow, e comprovou que nenhuma conversao direta e atribuivel com certeza a campanha. Influencia indireta possivel em ~5 pacientes (R$ 4.480 no melhor cenario). Dados verificados em 09/12/2026.
+      <!-- ==================== NOTA FINAL ==================== -->
+      <div class="insight insight-purple" style="margin-bottom:0">
+        <strong>Relatorio Rev. 4 &mdash; Auditoria Feegow Completa.</strong> Cada conversao listada foi verificada: (1) mensagens reais no Chatwoot confirmam que o paciente respondeu ao BF, (2) agendamento localizado no Feegow com data posterior ao disparo, (3) status "Atendido" confirma comparecimento. Receita executada: R$ 13.730 (5 conversoes). Influencia adicional: R$ 4.000 (2 pacientes). Dados verificados em 09/12/2026.
       </div>
 
       <hr class="divider" />
       <div class="report-footer">
-        Gerado em 09/12/2026 &middot; Digital AI &mdash; Inteligencia Clinica &middot; Pipeline: bf_campaign_analysis (Rev. 3 &mdash; Auditoria Ponta a Ponta) &middot; 10.907 disparos &middot; 536 respostas &middot; 15 casos verificados Chatwoot + Feegow
+        Gerado em 09/12/2026 &middot; Digital AI &mdash; Inteligencia Clinica &middot; Pipeline: bf_campaign_analysis (Rev. 4 &mdash; Auditoria Feegow Completa) &middot; 10.907 disparos &middot; 536 respostas &middot; 5 conversoes confirmadas &middot; R$ 13.730 receita executada
       </div>
 
       </div><!-- /.report-body -->
@@ -810,14 +722,12 @@
       }
 
       function animateAll() {
-        document.querySelectorAll('.funnel-fill[data-w]').forEach(function(el, i) {
+        document.querySelectorAll('.f-fill[data-w]').forEach(function(el, i) {
           setTimeout(function() { el.style.width = el.dataset.w + '%'; }, i * 90);
         });
-
-        document.querySelectorAll('.outcome-bar[data-w]').forEach(function(el, i) {
+        document.querySelectorAll('.o-bar[data-w]').forEach(function(el, i) {
           setTimeout(function() { el.style.width = el.dataset.w + '%'; }, i * 60);
         });
-
         var C = 2 * Math.PI * 52;
         document.querySelectorAll('.donut-seg').forEach(function(seg) {
           var pct = parseFloat(seg.dataset.pct) / 100;
